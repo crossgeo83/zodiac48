@@ -319,6 +319,23 @@
     .mini-box.shadow-box h4 { color: var(--text); }
     .mini-box p { font-size: 0.86rem; color: var(--text); opacity: 0.9; line-height: 1.58; }
 
+    /* 잘 맞는 별자리 추천 3칸 */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .match-card {
+      background: var(--el-card, var(--surface-sub));
+      border: 1.5px solid var(--el-border, var(--border));
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .match-card .sym { font-size: 1.7rem; color: var(--el-color); line-height: 1.1; }
+    .match-card .name { font-size: 0.86rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .match-card .tag { font-size: 0.72rem; color: var(--el-color); font-weight: 700; margin-top: 2px; }
+
     .notice-box {
       background: var(--el-bg, var(--accent-soft));
       border-left: 4px solid var(--el-color, var(--accent));
@@ -369,7 +386,7 @@
 
     @media (max-width: 520px) {
       .info-row { grid-template-columns: repeat(2, 1fr); }
-      .form-grid, .split-grid { grid-template-columns: 1fr; }
+      .form-grid, .split-grid, .match-grid { grid-template-columns: 1fr; }
       .compat-pair { grid-template-columns: 1fr; }
       .compat-vs { text-align: center; }
     }
@@ -461,7 +478,7 @@
         </section>
 
         <section class="card el-panel" id="detailCard">
-          <div class="card-title">2단계 · 핵심 기질과 빛 · 그림자 · 일과 적성</div>
+          <div class="card-title">2단계 · 핵심 기질과 빛 · 그림자 · 추천 별자리</div>
           <p class="summary-desc" id="rDesc"></p>
           <div class="split-grid">
             <div class="mini-box">
@@ -477,10 +494,13 @@
             <h4>일 · 적성 · 강점이 발휘되는 환경</h4>
             <p id="rCareer"></p>
           </div>
-          <div class="mini-box">
+          <div class="mini-box" style="margin-bottom:12px;">
             <h4>인간관계 · 사랑의 흐름</h4>
             <p id="rRel"></p>
           </div>
+
+          <div class="card-title" style="margin:14px 0 8px;">잘 맞는 별자리 (상생 · 조화 인연)</div>
+          <div class="match-grid" id="rMatchGrid"></div>
         </section>
 
         <section class="card el-panel" id="adviceCard">
@@ -707,6 +727,22 @@
         { name:"사수자리", el:"불", sym:"\u2650\uFE0E" }
       ];
 
+      // 별자리별 잘 맞는 추천 3조합
+      const bestMatches = {
+        "염소자리":   [{ n:"처녀자리", t:"안정·신뢰" }, { n:"황소자리", t:"장기·든든" }, { n:"전갈자리", t:"깊은 유대" }],
+        "물병자리":   [{ n:"쌍둥이자리", t:"소통·활력" }, { n:"천칭자리", t:"조화·세련" }, { n:"양자리", t:"자극·열정" }],
+        "물고기자리": [{ n:"게자리", t:"정서·공감" }, { n:"전갈자리", t:"깊은 진심" }, { n:"황소자리", t:"온기·안정" }],
+        "양자리":     [{ n:"사자자리", t:"열정·시너지" }, { n:"사수자리", t:"도전·자유" }, { n:"쌍둥이자리", t:"재치·대화" }],
+        "황소자리":   [{ n:"처녀자리", t:"성실·편안" }, { n:"염소자리", t:"든든·신뢰" }, { n:"물고기자리", t:"온화·안식" }],
+        "쌍둥이자리": [{ n:"천칭자리", t:"세련·조화" }, { n:"물병자리", t:"지적 교감" }, { n:"사자자리", t:"활기·매력" }],
+        "게자리":     [{ n:"전갈자리", t:"깊은 이해" }, { n:"물고기자리", t:"따뜻한 위로" }, { n:"처녀자리", t:"세심·배려" }],
+        "사자자리":   [{ n:"양자리", t:"추진·뜨거움" }, { n:"사수자리", t:"낙관·성장" }, { n:"천칭자리", t:"로맨틱·품격" }],
+        "처녀자리":   [{ n:"황소자리", t:"안정·결실" }, { n:"염소자리", t:"책임·신뢰" }, { n:"게자리", t:"정서·헌신" }],
+        "천칭자리":   [{ n:"쌍둥이자리", t:"유쾌·소통" }, { n:"물병자리", t:"자유·존중" }, { n:"사자자리", t:"화려·매력" }],
+        "전갈자리":   [{ n:"게자리", t:"진심·보호" }, { n:"물고기자리", t:"영혼의 교감" }, { n:"염소자리", t:"신뢰·묵직함" }],
+        "사수자리":   [{ n:"양자리", t:"모험·열정" }, { n:"사자자리", t:"밝음·존중" }, { n:"물병자리", t:"열린 시야" }]
+      };
+
       function polar(cx, cy, r, deg) {
         const rad = (deg - 90) * Math.PI / 180;
         return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
@@ -919,6 +955,22 @@
         document.getElementById("rShadow").textContent = info.shadow;
         document.getElementById("rCareer").textContent = meta.career;
         document.getElementById("rRel").textContent = meta.rel;
+
+        // 잘 맞는 별자리 3곳 렌더링
+        const matchGrid = document.getElementById("rMatchGrid");
+        matchGrid.innerHTML = "";
+        const mList = bestMatches[info.base] || [];
+        mList.forEach(function (item) {
+          const targetMeta = signMeta[item.n];
+          const div = document.createElement("div");
+          div.className = "match-card " + targetMeta.elClass;
+          div.innerHTML =
+            `<div class="sym symbol-text">${targetMeta.sym}</div>` +
+            `<div class="name">${item.n}</div>` +
+            `<div class="tag">${item.t}</div>`;
+          matchGrid.appendChild(div);
+        });
+
         document.getElementById("rNotice").textContent =
           name + "님에게 부족한 '" + em.match + "'의 기운을 채우고 운의 흐름을 여는 구체적인 개운법은 별도의 맞춤 상담을 통해 안내해 드립니다.";
 
