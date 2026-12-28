@@ -5,27 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>48별자리(48좌) 정밀 분석 & 궁합</title>
   <style>
+    /* ===== 기본 라이트 / 다크 ===== */
     :root {
-      --bg: #f7f5f0;
+      --bg: #f6f4ef;
       --surface: #ffffff;
       --surface-sub: #efece4;
-      --text: #1f1e1c;
-      --text-sub: #625f58;
-      --border: #dfd9cc;
+      --text: #1e1d1b;
+      --text-sub: #635f57;
+      --border: #ddd7ca;
       --accent: #2c6291;
       --accent-soft: rgba(44, 98, 145, 0.12);
       --accent-text: #ffffff;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+
+      /* 원소 컬러 */
+      --el-fire: #cf4545;
+      --el-fire-bg: rgba(207, 69, 69, 0.12);
+      --el-water: #2b7cd3;
+      --el-water-bg: rgba(43, 124, 211, 0.12);
+      --el-air: #1f9d8f;
+      --el-air-bg: rgba(31, 157, 143, 0.12);
+      --el-earth: #b08030;
+      --el-earth-bg: rgba(176, 128, 48, 0.13);
     }
+
     [data-mode="dark"] {
-      --bg: #121316;
-      --surface: #1b1d22;
-      --surface-sub: #24272e;
-      --text: #f2f0ec;
-      --text-sub: #a09d95;
-      --border: #2f333c;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --bg: #101216;
+      --surface: #191c22;
+      --surface-sub: #22262f;
+      --text: #f3f1ed;
+      --text-sub: #9ea0a8;
+      --border: #2e333e;
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+
+      --el-fire: #ff6b6b;
+      --el-fire-bg: rgba(255, 107, 107, 0.16);
+      --el-water: #54a0ff;
+      --el-water-bg: rgba(84, 160, 255, 0.16);
+      --el-air: #48dbfb;
+      --el-air-bg: rgba(72, 219, 251, 0.15);
+      --el-earth: #e1b15e;
+      --el-earth-bg: rgba(225, 177, 94, 0.16);
     }
+
+    /* 7색 포인트 테마 */
     [data-accent="blue"]     { --accent: #2c6291; --accent-soft: rgba(44, 98, 145, 0.16); }
     [data-accent="red"]      { --accent: #a63d40; --accent-soft: rgba(166, 61, 64, 0.16); }
     [data-accent="yellow"]   { --accent: #b88a1e; --accent-soft: rgba(184, 138, 30, 0.16); }
@@ -41,27 +64,30 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 64px;
       transition: background 0.2s, color 0.2s;
     }
-    .container { max-width: 680px; margin: 0 auto; }
+    .container { max-width: 700px; margin: 0 auto; }
 
+    /* ===== 헤더 & 분리된 버튼 ===== */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand h1 { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
     .brand span { font-size: 0.78rem; color: var(--text-sub); }
-    .theme-btn {
+    .header-actions { display: flex; gap: 8px; }
+    .pill-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.8rem;
+      padding: 7px 13px;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -72,6 +98,7 @@
     }
     .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
+    /* ===== 탭 ===== */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -98,21 +125,24 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
+    /* ===== 카드 ===== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     .card-title {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
 
+    /* ===== 입력 폼 ===== */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -151,54 +181,129 @@
       cursor: pointer;
     }
 
+    /* ===== 비주얼 히어로 (별자리 기호 + 원소 컬러) ===== */
     .hidden { display: none; }
+    .hero-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .zodiac-emblem {
+      width: 82px;
+      height: 82px;
+      min-width: 82px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--el-color, var(--accent));
+      background: var(--el-bg, var(--accent-soft));
+      color: var(--el-color, var(--accent));
+      box-shadow: 0 0 22px var(--el-bg, transparent);
+    }
+    .zodiac-emblem .symbol { font-size: 2.3rem; line-height: 1; }
+    .zodiac-emblem .el-tag { font-size: 0.68rem; font-weight: 800; margin-top: 2px; }
+
+    .hero-info { flex: 1; }
     .hero-badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 10px;
+      background: var(--el-bg, var(--accent-soft));
+      color: var(--el-color, var(--accent));
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .hero-main { font-size: 1.42rem; font-weight: 800; margin-bottom: 4px; }
-    .hero-sub { font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px; }
+    .hero-main { font-size: 1.38rem; font-weight: 800; line-height: 1.25; }
+    .hero-sub { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
+
+    /* 원소/속성 색상 클래스 */
+    .el-fire  { --el-color: var(--el-fire);  --el-bg: var(--el-fire-bg); }
+    .el-water { --el-color: var(--el-water); --el-bg: var(--el-water-bg); }
+    .el-air   { --el-color: var(--el-air);   --el-bg: var(--el-air-bg); }
+    .el-earth { --el-color: var(--el-earth); --el-bg: var(--el-earth-bg); }
+
+    /* 요약 그리드 */
     .info-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       background: var(--surface-sub);
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 8px;
       text-align: center;
     }
-    .info-item .label { font-size: 0.72rem; color: var(--text-sub); }
-    .info-item .value { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+    .info-item .label { font-size: 0.7rem; color: var(--text-sub); }
+    .info-item .value { font-size: 0.88rem; font-weight: 700; margin-top: 3px; }
+    .info-item .value.colored { color: var(--el-color, var(--accent)); }
+
+    /* 본문 박스 */
+    .summary-desc {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
     .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .mini-box { background: var(--surface-sub); border-radius: 12px; padding: 14px; }
-    .mini-box h4 { font-size: 0.84rem; margin-bottom: 6px; }
-    .mini-box p { font-size: 0.86rem; color: var(--text-sub); }
+    .mini-box {
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 14px;
+      border-top: 3px solid transparent;
+    }
+    .mini-box.light-box { border-top-color: var(--el-color, var(--accent)); }
+    .mini-box.shadow-box { border-top-color: var(--text-sub); }
+    .mini-box h4 { font-size: 0.84rem; margin-bottom: 6px; font-weight: 700; }
+    .mini-box p { font-size: 0.86rem; color: var(--text-sub); line-height: 1.55; }
+
     .advice-box {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
+      background: var(--el-bg, var(--accent-soft));
+      border-left: 4px solid var(--el-color, var(--accent));
+      border-radius: 10px;
       padding: 14px 16px;
       font-size: 0.92rem;
     }
     .advice-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* 궁합 비주얼 */
+    .compat-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .compat-card {
+      background: var(--surface-sub);
+      border: 1.5px solid var(--el-color, var(--border));
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .compat-card .sym { font-size: 2rem; color: var(--el-color); line-height: 1.1; }
+    .compat-card .nm { font-size: 0.88rem; font-weight: 700; margin-top: 4px; }
+    .compat-card .sub { font-size: 0.74rem; color: var(--text-sub); margin-top: 2px; }
+    .compat-vs { font-size: 0.9rem; font-weight: 800; color: var(--text-sub); }
+
     .score-circle {
       text-align: center;
       background: var(--surface-sub);
       border-radius: 12px;
       padding: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .score-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
-    .score-label { font-size: 0.84rem; color: var(--text-sub); margin-top: 2px; }
+    .score-num { font-size: 2.1rem; font-weight: 800; color: var(--accent); }
+    .score-label { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-top: 2px; }
 
     @media (max-width: 520px) {
+      .hero-wrap { flex-direction: column; text-align: center; }
+      .info-row { grid-template-columns: repeat(2, 1fr); }
       .form-grid, .split-grid { grid-template-columns: 1fr; }
+      .compat-pair { grid-template-columns: 1fr; }
+      .compat-vs { text-align: center; }
     }
   </style>
 </head>
@@ -207,12 +312,15 @@
     <header>
       <div class="brand">
         <h1>48별자리 (48좌)</h1>
-        <span>12궁에서 한 단계 더 깊어지는 성향·궁합·개운 분석</span>
+        <span>12궁 기호와 4원소로 읽는 정밀 성향·궁합·개운</span>
       </div>
-      <button class="theme-btn" id="themeBtn" type="button">
-        <span class="theme-dot"></span>
-        <span id="themeLabel">테마</span>
-      </button>
+      <div class="header-actions">
+        <button class="pill-btn" id="modeBtn" type="button">다크</button>
+        <button class="pill-btn" id="accentBtn" type="button">
+          <span class="theme-dot"></span>
+          <span id="accentLabel">바다청색</span>
+        </button>
+      </div>
     </header>
 
     <div class="tabs">
@@ -220,6 +328,7 @@
       <button class="tab-btn" type="button" data-tab="compat">두 사람 궁합</button>
     </div>
 
+    <!-- [탭 1] 개인 분석 -->
     <div id="tab-single">
       <section class="card">
         <div class="card-title">생일 입력 (양력 기준)</div>
@@ -243,28 +352,51 @@
       </section>
 
       <div id="singleResult" class="hidden">
-        <section class="card">
-          <div class="card-title">1단계 · 12궁 → 2단계 · 48좌 정밀 매핑</div>
-          <div class="hero-badge" id="rBadge">별자리 · 제1구간</div>
-          <div class="hero-main" id="rTitle">48좌 제목</div>
-          <div class="hero-sub" id="rSub">양력 1월 1일 · 홍길동님</div>
+        <!-- 1. 비주얼 히어로 -->
+        <section class="card" id="heroCard">
+          <div class="card-title">1단계 · 12궁 상징 → 2단계 · 48좌 정밀 매핑</div>
+          <div class="hero-wrap">
+            <div class="zodiac-emblem">
+              <span class="symbol" id="rSymbol">♓</span>
+              <span class="el-tag" id="rElTag">물</span>
+            </div>
+            <div class="hero-info">
+              <div class="hero-badge" id="rBadge">물고기자리 · 제4구간</div>
+              <div class="hero-main" id="rTitle">48좌 제목</div>
+              <div class="hero-sub" id="rSub">양력 3월 15일 · 홍길동님</div>
+            </div>
+          </div>
           <div class="info-row">
-            <div class="info-item"><div class="label">원소</div><div class="value" id="rElement">흙</div></div>
-            <div class="info-item"><div class="label">구간 번호</div><div class="value" id="rNo">1 / 48</div></div>
-            <div class="info-item"><div class="label">핵심 키워드</div><div class="value" id="rKeyword">결단</div></div>
+            <div class="info-item"><div class="label">원소</div><div class="value colored" id="rElement">물</div></div>
+            <div class="info-item"><div class="label">수호성</div><div class="value" id="rRuler">해왕성</div></div>
+            <div class="info-item"><div class="label">48좌 번호</div><div class="value" id="rNo">12 / 48</div></div>
+            <div class="info-item"><div class="label">핵심 키워드</div><div class="value" id="rKeyword">도약</div></div>
           </div>
         </section>
 
-        <section class="card">
-          <div class="card-title">3단계 · 타고난 빛(강점)과 그림자(주의점)</div>
+        <!-- 2. 기질 및 빛과 그림자 -->
+        <section class="card" id="detailCard">
+          <div class="card-title">3단계 · 핵심 기질과 빛 · 그림자</div>
+          <p class="summary-desc" id="rDesc"></p>
           <div class="split-grid">
-            <div class="mini-box"><h4>빛 · 타고난 강점</h4><p id="rLight"></p></div>
-            <div class="mini-box"><h4>그림자 · 흔들리기 쉬운 지점</h4><p id="rShadow"></p></div>
+            <div class="mini-box light-box">
+              <h4>빛 · 타고난 강점</h4>
+              <p id="rLight"></p>
+            </div>
+            <div class="mini-box shadow-box">
+              <h4>그림자 · 흔들리기 쉬운 지점</h4>
+              <p id="rShadow"></p>
+            </div>
           </div>
         </section>
 
-        <section class="card">
-          <div class="card-title">4단계 · 개운과 성장의 방향</div>
+        <!-- 3. 인간관계 & 개운법 -->
+        <section class="card" id="adviceCard">
+          <div class="card-title">4단계 · 인연의 결 & 개운 · 마음공부</div>
+          <div class="mini-box" style="margin-bottom:12px;">
+            <h4>인간관계 · 사랑의 흐름</h4>
+            <p id="rRel"></p>
+          </div>
           <div class="advice-box">
             <strong id="rAdviceTitle">마음 다스리는 법</strong>
             <span id="rAdvice"></span>
@@ -273,6 +405,7 @@
       </div>
     </div>
 
+    <!-- [탭 2] 두 사람 궁합 -->
     <div id="tab-compat" class="hidden">
       <section class="card">
         <div class="card-title">두 사람의 양력 생일 입력</div>
@@ -299,14 +432,23 @@
 
       <div id="compatResult" class="hidden">
         <section class="card">
-          <div class="card-title">두 사람의 원소 · 48좌 조화</div>
+          <div class="card-title">두 사람의 별자리 기호 · 원소 조화</div>
+          <div class="compat-pair">
+            <div class="compat-card" id="cCard1">
+              <div class="sym" id="cSym1">♓</div>
+              <div class="nm" id="cP1Title">나</div>
+              <div class="sub" id="cP1Desc"></div>
+            </div>
+            <div class="compat-vs">×</div>
+            <div class="compat-card" id="cCard2">
+              <div class="sym" id="cSym2">♌</div>
+              <div class="nm" id="cP2Title">상대방</div>
+              <div class="sub" id="cP2Desc"></div>
+            </div>
+          </div>
           <div class="score-circle">
             <div class="score-num" id="cScore">85점</div>
             <div class="score-label" id="cSummary">서로의 빈틈을 채워주는 상생 인연</div>
-          </div>
-          <div class="split-grid" style="margin-bottom:12px;">
-            <div class="mini-box"><h4 id="cP1Title">나</h4><p id="cP1Desc"></p></div>
-            <div class="mini-box"><h4 id="cP2Title">상대방</h4><p id="cP2Desc"></p></div>
           </div>
           <div class="advice-box">
             <strong>관계가 더 깊어지는 개운·소통 팁</strong>
@@ -319,26 +461,34 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. 테마 전환
+      // 1. 라이트/다크 버튼 & 7색 테마 버튼 분리
+      let isDark = true;
       const accents = [
         { id: "blue", name: "바다청색" }, { id: "red", name: "붉은색" },
         { id: "yellow", name: "노란색" }, { id: "charcoal", name: "차콜" },
         { id: "ivory", name: "아이보리" }, { id: "green", name: "초록색" },
         { id: "purple", name: "보라색" }
       ];
-      let modeIdx = 1, accentIdx = 0;
-      const themeBtn = document.getElementById("themeBtn");
-      const themeLabel = document.getElementById("themeLabel");
+      let accentIdx = 0;
+
+      const modeBtn = document.getElementById("modeBtn");
+      const accentBtn = document.getElementById("accentBtn");
+      const accentLabel = document.getElementById("accentLabel");
 
       function applyTheme() {
-        const mode = modeIdx === 0 ? "light" : "dark";
-        document.documentElement.setAttribute("data-mode", mode);
+        document.documentElement.setAttribute("data-mode", isDark ? "dark" : "light");
         document.documentElement.setAttribute("data-accent", accents[accentIdx].id);
-        themeLabel.textContent = (mode === "dark" ? "다크" : "라이트") + " · " + accents[accentIdx].name;
+        modeBtn.textContent = isDark ? "🌙 다크" : "☀️ 라이트";
+        accentLabel.textContent = accents[accentIdx].name;
       }
-      themeBtn.addEventListener("click", function () {
+
+      modeBtn.addEventListener("click", function () {
+        isDark = !isDark;
+        applyTheme();
+      });
+
+      accentBtn.addEventListener("click", function () {
         accentIdx = (accentIdx + 1) % accents.length;
-        if (accentIdx === 0) modeIdx = modeIdx === 0 ? 1 : 0;
         applyTheme();
       });
       applyTheme();
@@ -359,17 +509,13 @@
         const mSel = document.getElementById(mId);
         const dSel = document.getElementById(dId);
         mSel.innerHTML = "";
-        for (let m = 1; m <= 12; m++) {
-          mSel.appendChild(new Option(m + "월", m));
-        }
+        for (let m = 1; m <= 12; m++) mSel.appendChild(new Option(m + "월", m));
         function update() {
           const m = Number(mSel.value);
           const maxD = [0,31,29,31,30,31,30,31,31,30,31,30,31][m];
           const prev = Number(dSel.value) || defaultD;
           dSel.innerHTML = "";
-          for (let d = 1; d <= maxD; d++) {
-            dSel.appendChild(new Option(d + "일", d));
-          }
+          for (let d = 1; d <= maxD; d++) dSel.appendChild(new Option(d + "일", d));
           dSel.value = Math.min(prev, maxD);
         }
         mSel.addEventListener("change", update);
@@ -380,7 +526,23 @@
       initDateSelect("cMonth1", "cDay1", 3, 15);
       initDateSelect("cMonth2", "cDay2", 7, 25);
 
-      // 4. 48좌 데이터
+      // 4. 12궁 메타데이터 (기호, 원소 클래스, 수호성, 관계 성향)
+      const signMeta = {
+        "염소자리":   { sym: "♑", elClass: "el-earth", ruler: "토성",   rel: "말보다 행동으로 신뢰를 쌓는 편입니다. 마음을 열기까지 시간이 걸리지만 한 번 인연을 맺으면 끝까지 책임집니다." },
+        "물병자리":   { sym: "♒", elClass: "el-air",   ruler: "천왕성", rel: "서로의 개성과 공간을 존중하는 친구 같은 관계를 선호합니다. 지나친 구속보다 대화가 통하는 인연에 끌립니다." },
+        "물고기자리": { sym: "♓", elClass: "el-water", ruler: "해왕성", rel: "감정적 교감과 따뜻한 위로를 주고받는 깊은 관계를 원합니다. 상대의 아픔을 잘 헤아리는 만큼 경계 관리가 중요합니다." },
+        "양자리":     { sym: "♈", elClass: "el-fire",  ruler: "화성",   rel: "솔직하고 직진하는 매력이 강합니다. 답답한 밀당보다는 서로의 열정을 응원해 주는 건강한 인연이 잘 맞습니다." },
+        "황소자리":   { sym: "♉", elClass: "el-earth", ruler: "금성",   rel: "안정적이고 한결같은 온기를 소중히 여깁니다. 소소한 일상을 함께 나누며 천천히 깊어지는 관계에 강합니다." },
+        "쌍둥이자리": { sym: "♊", elClass: "el-air",   ruler: "수성",   rel: "유쾌한 대화와 새로운 경험이 관계의 핵심입니다. 생각을 나눌 수 있는 지적이고 열린 파트너와 시너지가 큽니다." },
+        "게자리":     { sym: "♋", elClass: "el-water", ruler: "달",     rel: "내 사람에 대한 애정과 보호 본능이 깊습니다. 정서적인 안전감과 진심 어린 표현을 주고받을 때 가장 빛납니다." },
+        "사자자리":   { sym: "♌", elClass: "el-fire",  ruler: "태양",   rel: "사랑과 신뢰를 아낌없이 표현하는 따뜻한 타입입니다. 서로를 자랑스럽게 여기고 존중해 주는 관계에서 행복을 느낍니다." },
+        "처녀자리":   { sym: "♍", elClass: "el-earth", ruler: "수성",   rel: "세심한 배려와 실질적인 도움으로 마음을 전합니다. 작은 약속을 잘 지키고 성실한 상대에게 깊은 신뢰를 보냅니다." },
+        "천칭자리":   { sym: "♎", elClass: "el-air",   ruler: "금성",   rel: "조화와 매너를 중시하며 함께 있을 때 편안한 분위기를 만듭니다. 갈등이 생겼을 때 차분히 조율하는 힘이 뛰어납니다." },
+        "전갈자리":   { sym: "♏", elClass: "el-water", ruler: "명왕성", rel: "가벼운 만남보다 속마음까지 나누는 진중한 인연을 추구합니다. 한 번 마음을 주면 흔들리지 않는 깊은 의리를 지닙니다." },
+        "사수자리":   { sym: "♐", elClass: "el-fire",  ruler: "목성",   rel: "함께 성장하고 넓은 세상을 바라보는 동반자형 관계를 선호합니다. 밝고 솔직한 에너지로 상대에게 자유를 선물합니다." }
+      };
+
+      // 5. 48좌 개별 데이터
       const data48 = [
         { no:1, base:"염소자리", el:"흙", q:1, title:"예언자의 경계 (염소 1구간)", kw:"비전", light:"사수자리의 넓은 시야와 염소자리의 실행력을 겸비했습니다.", shadow:"이상과 현실 사이에서 조바심이 날 수 있습니다.", advice:"큰 뜻은 품되 발밑의 작은 약속부터 지켜나가세요." },
         { no:2, base:"염소자리", el:"흙", q:2, title:"지배자의 기둥 (염소 2구간)", kw:"책임", light:"흔들리지 않는 집중력으로 조직과 가족의 중심을 잡습니다.", shadow:"혼자 다 짊어지려다 마음이 지치기 쉽습니다.", advice:"도움을 청하는 것은 약함이 아니라 지혜로운 리더십입니다." },
@@ -460,22 +622,38 @@
         return data48[0];
       }
 
-      // 5. 개인 분석 실행
+      // 6. 개인 분석 실행
       document.getElementById("singleForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const name = document.getElementById("userName").value.trim() || "홍길동";
         const m = Number(document.getElementById("sMonth").value);
         const d = Number(document.getElementById("sDay").value);
         const info = get48(m, d);
+        const meta = signMeta[info.base];
 
+        // 원소 컬러 클래스 적용
+        ["heroCard", "detailCard", "adviceCard"].forEach(function (id) {
+          const el = document.getElementById(id);
+          el.classList.remove("el-fire", "el-water", "el-air", "el-earth");
+          el.classList.add(meta.elClass);
+        });
+
+        document.getElementById("rSymbol").textContent = meta.sym;
+        document.getElementById("rElTag").textContent = info.el;
         document.getElementById("rBadge").textContent = info.base + " · 제" + info.q + "구간";
         document.getElementById("rTitle").textContent = info.title;
         document.getElementById("rSub").textContent = "양력 " + m + "월 " + d + "일 · " + name + "님";
-        document.getElementById("rElement").textContent = info.el;
+        document.getElementById("rElement").textContent = info.el + "의 기운";
+        document.getElementById("rRuler").textContent = meta.ruler;
         document.getElementById("rNo").textContent = info.no + " / 48";
         document.getElementById("rKeyword").textContent = info.kw;
+
+        document.getElementById("rDesc").textContent =
+          name + "님은 " + info.base + "의 큰 흐름 속에서도 " + info.q + "번째 구간인 '" + info.title + "'에 자리하고 있습니다. " +
+          meta.ruler + "의 영향과 " + info.el + "의 기운이 만나 '" + info.kw + "'이라는 고유한 성향으로 드러납니다.";
         document.getElementById("rLight").textContent = info.light;
         document.getElementById("rShadow").textContent = info.shadow;
+        document.getElementById("rRel").textContent = meta.rel;
         document.getElementById("rAdviceTitle").textContent = "'" + info.kw + "'의 기운을 살리는 개운법";
         document.getElementById("rAdvice").textContent = info.advice;
 
@@ -484,7 +662,7 @@
         res.scrollIntoView({ behavior: "smooth" });
       });
 
-      // 6. 궁합 계산 실행
+      // 7. 궁합 계산 실행
       function calcCompat(a, b) {
         const pair = [a.el, b.el].sort().join("-");
         if (a.el === b.el) {
@@ -503,21 +681,27 @@
         e.preventDefault();
         const n1 = document.getElementById("cName1").value.trim() || "나";
         const n2 = document.getElementById("cName2").value.trim() || "상대방";
-        const m1 = Number(document.getElementById("cMonth1").value);
-        const d1 = Number(document.getElementById("cDay1").value);
-        const m2 = Number(document.getElementById("cMonth2").value);
-        const d2 = Number(document.getElementById("cDay2").value);
-
-        const p1 = get48(m1, d1);
-        const p2 = get48(m2, d2);
+        const p1 = get48(Number(document.getElementById("cMonth1").value), Number(document.getElementById("cDay1").value));
+        const p2 = get48(Number(document.getElementById("cMonth2").value), Number(document.getElementById("cDay2").value));
+        const m1 = signMeta[p1.base];
+        const m2 = signMeta[p2.base];
         const c = calcCompat(p1, p2);
+
+        const c1 = document.getElementById("cCard1");
+        const c2 = document.getElementById("cCard2");
+        c1.className = "compat-card " + m1.elClass;
+        c2.className = "compat-card " + m2.elClass;
+
+        document.getElementById("cSym1").textContent = m1.sym;
+        document.getElementById("cP1Title").textContent = n1 + " (" + p1.base + ")";
+        document.getElementById("cP1Desc").textContent = p1.el + " · " + p1.kw;
+
+        document.getElementById("cSym2").textContent = m2.sym;
+        document.getElementById("cP2Title").textContent = n2 + " (" + p2.base + ")";
+        document.getElementById("cP2Desc").textContent = p2.el + " · " + p2.kw;
 
         document.getElementById("cScore").textContent = c.score + "점";
         document.getElementById("cSummary").textContent = c.label;
-        document.getElementById("cP1Title").textContent = n1 + " (" + p1.base + " · " + p1.el + ")";
-        document.getElementById("cP1Desc").textContent = p1.title + " — 키워드: " + p1.kw;
-        document.getElementById("cP2Title").textContent = n2 + " (" + p2.base + " · " + p2.el + ")";
-        document.getElementById("cP2Desc").textContent = p2.title + " — 키워드: " + p2.kw;
         document.getElementById("cAdvice").textContent = c.tip;
 
         const res = document.getElementById("compatResult");
