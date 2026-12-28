@@ -266,35 +266,15 @@
       filter: drop-shadow(0 6px 18px rgba(0,0,0,0.18));
     }
 
-    .hero-wrap {
-      display: flex;
-      align-items: center;
-      gap: 18px;
+    .hero-info-center {
+      text-align: center;
       margin-bottom: 16px;
-    }
-    .zodiac-emblem {
-      width: 82px;
-      height: 82px;
-      min-width: 82px;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 2.5px solid var(--el-color, var(--accent));
-      background: var(--el-bg, var(--accent-soft));
-      color: var(--el-color, var(--accent));
-      box-shadow: 0 0 24px var(--el-bg, transparent);
     }
     .symbol-text {
       font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", "Noto Sans Symbols", serif;
       font-variant-emoji: text;
       line-height: 1;
     }
-    .zodiac-emblem .symbol { font-size: 2.4rem; font-weight: 400; }
-    .zodiac-emblem .el-tag { font-size: 0.68rem; font-weight: 800; margin-top: 3px; }
-
-    .hero-info { flex: 1; }
     .hero-badge {
       display: inline-block;
       background: var(--el-bg, var(--accent-soft));
@@ -306,7 +286,7 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
-    .hero-main { font-size: 1.38rem; font-weight: 800; line-height: 1.25; }
+    .hero-main { font-size: 1.42rem; font-weight: 800; line-height: 1.25; }
     .hero-sub { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
 
     .el-fire  { --el-color: var(--el-fire);  --el-bg: var(--el-fire-bg);  --el-card: var(--el-fire-card);  --el-border: var(--el-fire-border); }
@@ -392,7 +372,6 @@
     .score-label { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-top: 2px; }
 
     @media (max-width: 520px) {
-      .hero-wrap { flex-direction: column; text-align: center; }
       .info-row { grid-template-columns: repeat(2, 1fr); }
       .form-grid, .split-grid { grid-template-columns: 1fr; }
       .compat-pair { grid-template-columns: 1fr; }
@@ -465,17 +444,12 @@
           <div class="card-title">1단계 · 360° 황도 12궁 · 48좌 차트</div>
           <div class="wheel-wrap" id="singleWheelWrap"></div>
 
-          <div class="hero-wrap">
-            <div class="zodiac-emblem">
-              <span class="symbol symbol-text" id="rSymbol">♓&#xFE0E;</span>
-              <span class="el-tag" id="rElTag">물</span>
-            </div>
-            <div class="hero-info">
-              <div class="hero-badge" id="rBadge">물고기자리 · 제4구간</div>
-              <div class="hero-main" id="rTitle">48좌 제목</div>
-              <div class="hero-sub" id="rSub">양력 3월 15일 · 홍길동님</div>
-            </div>
+          <div class="hero-info-center">
+            <div class="hero-badge" id="rBadge">물고기자리 · 제4구간</div>
+            <div class="hero-main" id="rTitle">48좌 제목</div>
+            <div class="hero-sub" id="rSub">양력 3월 15일 · 홍길동님</div>
           </div>
+
           <div class="info-row">
             <div class="info-item"><div class="label">원소</div><div class="value colored" id="rElement">물</div></div>
             <div class="info-item"><div class="label">수호성</div><div class="value" id="rRuler">해왕성</div></div>
@@ -742,19 +716,17 @@
         return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
       }
 
-      // 360도 12궁·48좌 SVG 원형 휠 생성기
+      // 360도 12궁·48좌 SVG 원형 휠 (정중앙에 해당 상징 별자리 기호 배치)
       function renderWheel(containerId, activeNo1, activeNo2) {
         const wrap = document.getElementById(containerId);
         const cx = 160, cy = 160;
-        const rOuter = 148, rMid = 114, rInner = 92, rDot = 76;
+        const rOuter = 148, rMid = 114, rInner = 92, rDot = 74;
         let svg = `<svg viewBox="0 0 320 320" class="wheel-svg" xmlns="http://www.w3.org/2000/svg">`;
 
-        // 외곽 배경 원
         svg += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>`;
         svg += `<circle cx="${cx}" cy="${cy}" r="${rMid}" fill="var(--surface-sub)" stroke="var(--border)" stroke-width="1.2"/>`;
         svg += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>`;
 
-        // 12궁 섹터 분할선 + 단색 문자 기호
         for (let i = 0; i < 12; i++) {
           const degStart = i * 30;
           const degMid = degStart + 15;
@@ -768,7 +740,6 @@
           svg += `<text x="${pSym.x}" y="${pSym.y + 5}" text-anchor="middle" font-size="16" fill="${col}" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',serif">${s.sym}</text>`;
         }
 
-        // 48좌 세부 눈금 & 활성 칸 하이라이트
         for (let k = 0; k < 48; k++) {
           const deg = k * 7.5;
           const p1 = polar(cx, cy, rMid, deg);
@@ -777,35 +748,46 @@
 
           const no = k + 1;
           if (no === activeNo1 || no === activeNo2) {
-            const d1 = (k * 7.5), d2 = (k + 1) * 7.5;
+            const d1 = k * 7.5, d2 = (k + 1) * 7.5;
             const a1 = polar(cx, cy, rMid, d1), a2 = polar(cx, cy, rMid, d2);
             const b2 = polar(cx, cy, rInner, d2), b1 = polar(cx, cy, rInner, d1);
             const signEl = wheelSigns12[Math.floor(k / 4)].el;
             const fillCol = elMeta[signEl].varColor;
-            svg += `<path d="M ${a1.x} ${a1.y} A ${rMid} ${rMid} 0 0 1 ${a2.x} ${a2.y} L ${b2.x} ${b2.y} A ${rInner} ${rInner} 0 0 0 ${b1.x} ${b1.y} Z" fill="${fillCol}" opacity="0.88"/>`;
+            svg += `<path d="M ${a1.x} ${a1.y} A ${rMid} ${rMid} 0 0 1 ${a2.x} ${a2.y} L ${b2.x} ${b2.y} A ${rInner} ${rInner} 0 0 0 ${b1.x} ${b1.y} Z" fill="${fillCol}" opacity="0.9"/>`;
           }
         }
 
-        // 마커 및 궁합 연결선
         const dA = (activeNo1 - 0.5) * 7.5;
         const pA = polar(cx, cy, rDot, dA);
-        const colA = elMeta[data48[activeNo1 - 1].el].varColor;
+        const sA = wheelSigns12[Math.floor((activeNo1 - 1) / 4)];
+        const colA = elMeta[sA.el].varColor;
 
         if (activeNo2) {
           const dB = (activeNo2 - 0.5) * 7.5;
           const pB = polar(cx, cy, rDot, dB);
-          const colB = elMeta[data48[activeNo2 - 1].el].varColor;
+          const sB = wheelSigns12[Math.floor((activeNo2 - 1) / 4)];
+          const colB = elMeta[sB.el].varColor;
+
           svg += `<line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>`;
           svg += `<circle cx="${pB.x}" cy="${pB.y}" r="6" fill="${colB}" stroke="var(--surface)" stroke-width="2"/>`;
+          svg += `<circle cx="${pA.x}" cy="${pA.y}" r="6" fill="${colA}" stroke="var(--surface)" stroke-width="2"/>`;
+
+          // 중앙 코어: 두 사람 상징 별자리 기호 나란히
+          svg += `<circle cx="${cx}" cy="${cy}" r="42" fill="var(--surface-sub)" stroke="var(--accent)" stroke-width="2"/>`;
+          svg += `<text x="${cx - 18}" y="${cy + 6}" text-anchor="middle" font-size="24" fill="${colA}" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',serif">${sA.sym}</text>`;
+          svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-sub)">×</text>`;
+          svg += `<text x="${cx + 18}" y="${cy + 6}" text-anchor="middle" font-size="24" fill="${colB}" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',serif">${sB.sym}</text>`;
+          svg += `<text x="${cx}" y="${cy + 25}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-sub)">#${activeNo1} · #${activeNo2}</text>`;
         } else {
           svg += `<line x1="${cx}" y1="${cy}" x2="${pA.x}" y2="${pA.y}" stroke="${colA}" stroke-width="2"/>`;
-        }
-        svg += `<circle cx="${pA.x}" cy="${pA.y}" r="6.5" fill="${colA}" stroke="var(--surface)" stroke-width="2"/>`;
+          svg += `<circle cx="${pA.x}" cy="${pA.y}" r="6.5" fill="${colA}" stroke="var(--surface)" stroke-width="2"/>`;
 
-        // 중앙 코어 텍스트
-        const centerLabel = activeNo2 ? `${activeNo1}×${activeNo2}` : `#${activeNo1}`;
-        svg += `<circle cx="${cx}" cy="${cy}" r="30" fill="var(--surface-sub)" stroke="var(--border)" stroke-width="1"/>`;
-        svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">${centerLabel}</text>`;
+          // 중앙 코어: 해당 상징 별자리 대형 기호 + 48좌 번호
+          svg += `<circle cx="${cx}" cy="${cy}" r="42" fill="var(--el-bg)" stroke="${colA}" stroke-width="2.5"/>`;
+          svg += `<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="38" fill="${colA}" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',serif">${sA.sym}</text>`;
+          svg += `<text x="${cx}" y="${cy + 27}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${colA}">#${activeNo1} / 48</text>`;
+        }
+
         svg += `</svg>`;
         wrap.innerHTML = svg;
       }
@@ -925,8 +907,6 @@
 
         renderWheel("singleWheelWrap", info.no, null);
 
-        document.getElementById("rSymbol").textContent = meta.sym;
-        document.getElementById("rElTag").textContent = info.el;
         document.getElementById("rBadge").textContent = info.base + " · 제" + info.q + "구간";
         document.getElementById("rTitle").textContent = info.title;
         document.getElementById("rSub").textContent = "양력 " + m + "월 " + d + "일 · " + name + "님";
