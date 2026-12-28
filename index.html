@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="dark" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>48별자리(48좌) 정밀 분석 & 궁합</title>
+  <style>
+    /* ===== 7색 테마 & 라이트/다크 변수 ===== */
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-sub: #efece4;
+      --text: #1f1e1c;
+      --text-sub: #625f58;
+      --border: #dfd9cc;
+      --accent: #2c6291;
+      --accent-soft: rgba(44, 98, 145, 0.12);
+      --accent-text: #ffffff;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    }
+    [data-mode="dark"] {
+      --bg: #121316;
+      --surface: #1b1d22;
+      --surface-sub: #24272e;
+      --text: #f2f0ec;
+      --text-sub: #a09d95;
+      --border: #2f333c;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    [data-accent="blue"]     { --accent: #2c6291; --accent-soft: rgba(44, 98, 145, 0.16); }
+    [data-accent="red"]      { --accent: #a63d40; --accent-soft: rgba(166, 61, 64, 0.16); }
+    [data-accent="yellow"]   { --accent: #b88a1e; --accent-soft: rgba(184, 138, 30, 0.16); }
+    [data-accent="charcoal"] { --accent: #4a4e54; --accent-soft: rgba(74, 78, 84, 0.22); }
+    [data-accent="ivory"]    { --accent: #9c8c6c; --accent-soft: rgba(156, 140, 108, 0.18); }
+    [data-accent="green"]    { --accent: #3d7a5a; --accent-soft: rgba(61, 122, 90, 0.16); }
+    [data-accent="purple"]   { --accent: #6c4f8d; --accent-soft: rgba(108, 79, 141, 0.16); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+
+    /* 헤더 & 테마 스위처 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand span { font-size: 0.78rem; color: var(--text-sub); }
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+    .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+    /* 탭 메뉴 */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-sub);
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* 입력 폼 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label { display: block; font-size: 0.78rem; color: var(--text-sub); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .person-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .person-box-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+
+    /* 결과 영역 */
+    .hidden { display: none; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-main { font-size: 1.42rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-sub { font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px; }
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .info-item .label { font-size: 0.72rem; color: var(--text-sub); }
+    .info-item .value { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-box { background: var(--surface-sub); border-radius: 12px; padding: 14px; }
+    .mini-box h4 { font-size: 0.84rem; margin-bottom: 6px; }
+    .mini-box p { font-size: 0.86rem; color: var(--text-sub); }
+    .advice-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .advice-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .score-circle {
+      text-align: center;
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .score-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .score-label { font-size: 0.84rem; color: var(--text-sub); margin-top: 2px; }
+
+    @media (max-width: 520px) {
+      .form-grid, .split-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>48별자리 (48좌)</h1>
+        <span>12궁에서 한 단계 더 깊어지는 성향·궁합·개운 분석</span>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">
+        <span class="theme-dot"></span>
+        <span id="themeLabel">테마</span>
+      </button>
+    </header>
+
+    <!-- 탭 전환 -->
+    <div class="tabs">
+      <button class="tab-btn active" type="button" data-tab="single">개인 48좌 분석</button>
+      <button class="tab-btn" type="button" data-tab="compat">두 사람 궁합</button>
+    </div>
+
+    <!-- [탭 1] 개인 분석 -->
+    <div id="tab-single">
+      <section class="card">
+        <div class="card-title">생일 입력 (양력 기준)</div>
+        <form id="singleForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="userName">이름 / 닉네임</label>
+              <input type="text" id="userName" value="홍길동" placeholder="홍길동" />
+            </div>
+            <div class="field">
+              <label for="sMonth">출생 월</label>
+              <select id="sMonth"></select>
+            </div>
+            <div class="field">
+              <label for="sDay">출생 일</label>
+              <select id="sDay"></select>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">나의 48좌 확인하기</button>
+        </form>
+      </section>
+
+      <div id="singleResult" class="hidden">
+        <section class="card">
+          <div class="card-title">1단계 · 12궁 → 2단계 · 48좌 정밀 매핑</div>
+          <div class="hero-badge" id="rBadge">별자리 · 제1구간</div>
+          <div class="hero-main" id="rTitle">48좌 제목</div>
+          <div class="hero-sub" id="rSub">양력 1월 1일 · 홍길동님</div>
+          <div class="info-row">
+            <div class="info-item">
+              <div class="label">원소</div>
+              <div class="value" id="rElement">흙</div>
+            </div>
+            <div class="info-item">
+              <div class="label">구간 번호</div>
+              <div class="value" id="rNo">1 / 48</div>
+            </div>
+            <div class="info-item">
+              <div class="label">핵심 키워드</div>
+              <div class="value" id="rKeyword">결단</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">3단계 · 타고난 빛(강점)과 그림자(주의점)</div>
+          <div class="split-grid">
+            <div class="mini-box">
+              <h4>빛 · 타고난 강점</h4>
+              <p id="rLight"></p>
+            </div>
+            <div class="mini-box">
+              <h4>그림자 · 흔들리기 쉬운 지점</h4>
+              <p id="rShadow"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">4단계 · 개운과 성장의 방향</div>
+          <div class="advice-box">
+            <strong id="rAdviceTitle">마음 다스리는 법</strong>
+            <span id="rAdvice"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- [탭 2] 두 사람 궁합 -->
+    <div id="tab-compat" class="hidden">
+      <section class="card">
+        <div class="card-title">두 사람의 양력 생일 입력</div>
+        <form id="compatForm">
+          <div class="person-box">
+            <div class="person-box-title">첫 번째 사람 (나)</div>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="field full">
+                <label for="cName1">이름 / 닉네임</label>
+                <input type="text" id="cName1" value="홍길동" />
+              </div>
+              <div class="field"><label for="cMonth1">출생 월</label><select id="cMonth1"></select></div>
+              <div class="field"><label for="cDay1">출생 일</label><select id="cDay1"></select></div>
+            </div>
+          </div>
+          <div class="person-box">
+            <div class="person-box-title">두 번째 사람 (상대방)</div>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="field full">
+                <label for="cName2">이름 / 닉네임</label>
+                <input type="text" id="cName2" value="임꺽정" />
+              </div>
+              <div class="field"><label for="cMonth2">출생 월</label><select id="cMonth2"></select></div>
+              <div class="field"><label for="cDay2">출생 일</label><select id="cDay2"></select></div>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">48좌 궁합 확인하기</button>
+        </form>
+      </section>
+
+      <div id="compatResult" class="hidden">
+        <section class="card">
+          <div class="card-title">두 사람의 원소 · 48좌 조화</div>
+          <div class="score-circle">
+            <div class="score-num" id="cScore">85점</div>
+            <div class="score-label" id="cSummary">서로의 빈틈을 채워주는 상생 인연</div>
+          </div>
+          <div class="split-grid" style="margin-bottom:12px;">
+            <div class="mini-box">
+              <h4 id="cP1Title">나</h4>
+              <p id="cP1Desc"></p>
+            </div>
+            <div class="mini-box">
+              <h4 id="cP2Title">상대방</h4>
+              <p id="cP2Desc"></p>
+            </div>
+          </div>
+          <div class="advice-box">
+            <strong>관계가 더 깊어지는 개운·소통 팁</strong>
+            <span id="cAdvice"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 1. 테마 전환 (라이트/다크 + 7색 단일 버튼) =====
+    const accents = [
+      { id: "blue", name: "바다청색" }, { id: "red", name: "붉은색" },
+      { id: "yellow", name: "노란색" }, { id: "charcoal", name: "차콜" },
+      { id: "ivory", name: "아이보리" }, { id: "green", name: "초록색" },
+      { id: "purple", name: "보라색" }
+    ];
+    let modeIdx = 1, accentIdx = 0;
+    const themeBtn = document.getElementById("themeBtn");
+    const themeLabel = document.getElementById("themeLabel");
+    function applyTheme() {
+      const mode = modeIdx === 0 ? "light" : "dark";
+      document.documentElement.setAttribute("data-mode", mode);
+      document.documentElement.setAttribute("data-accent", accents[accentIdx].id);
+      themeLabel.textContent = `${mode === "dark" ? "다크" : "라이트"} · ${accents[accentIdx].name}`;
+    }
+    themeBtn.addEventListener("click", () => {
+      accentIdx = (accentIdx + 1) % accents.length;
+      if (accentIdx === 0) modeIdx = modeIdx === 0 ? 1 : 0;
+      applyTheme();
+    });
+    applyTheme();
+
+    // ===== 2. 탭 전환 =====
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-single").classList.toggle("hidden", tab !== "single");
+        document.getElementById("tab-compat").classList.toggle("hidden", tab !== "compat");
+      });
+    });
+
+    // ===== 3. 월/일 드롭다운 연결 =====
+    function initDateSelect(mId, dId, defaultM = 1, defaultD = 1) {
+      const mSel = document.getElementById(mId);
+      const dSel = document.getElementById(dId);
+      for (let m = 1; m <= 12; m++) {
+        mSel.add(new Option(`${m}월`, m));
+      }
+      function update() {
+        const m = Number(mSel.value);
+        const maxD = [0,31,29,31,30,31,30,31,31,30,31,30,31][m];
+        const prev = Number(dSel.value) || defaultD;
+        dSel.innerHTML = "";
+        for (let d = 1; d <= maxD; d++) dSel.add(new Option(`${d}일`, d));
+        dSel.value = Math.min(prev, maxD);
+      }
+      mSel.addEventListener("change", update);
+      mSel.value = defaultM;
+      update();
+    }
+    initDateSelect("sMonth", "sDay", 3, 15);
+    initDateSelect("cMonth1", "cDay1", 3, 15);
+    initDateSelect("cMonth2", "cDay2", 7, 25);
+
+    // ===== 4. 48좌(12궁 × 4구간) 개별 데이터 =====
+    // 추후 문구 수정 시 이 배열의 각 항목만 바꾸시면 됩니다.
+    const data48 = [
+      // 염소자리 (12/22 ~ 1/19)
+      { no:1, base:"염소자리", el:"흙", q:1, title:"예언자의 경계 (염소 1구간)", kw:"비전", light:"사수자리의 넓은 시야와 염소자리의 실행력을 겸비했습니다.", shadow:"이상과 현실 사이에서 조바심이 날 수 있습니다.", advice:"큰 뜻은 품되 발밑의 작은 약속부터 지켜나가세요." },
+      { no:2, base:"염소자리", el:"흙", q:2, title:"지배자의 기둥 (염소 2구간)", kw:"책임", light:"흔들리지 않는 집중력으로 조직과 가족의 중심을 잡습니다.", shadow:"혼자 다 짊어지려다 마음이 지치기 쉽습니다.", advice:"도움을 청하는 것은 약함이 아니라 지혜로운 리더십입니다." },
+      { no:3, base:"염소자리", el:"흙", q:3, title:"결단의 주춧돌 (염소 3구간)", kw:"결단", light:"위기 상황에서 누구보다 침착하게 답을 찾아냅니다.", shadow:"결과를 중시하다 주변의 감정을 놓칠 수 있습니다.", advice:"맞는 말보다 따뜻한 말 한마디가 더 큰 복을 부릅니다." },
+      { no:4, base:"염소자리", el:"흙", q:4, title:"완성의 봉우리 (염소 4구간)", kw:"성취", light:"긴 시간 공들인 일을 반드시 결실로 맺는 끈기가 있습니다.", shadow:"완벽하지 않으면 스스로를 몰아붙이는 경향이 있습니다.", advice:"잠시 멈춰 이미 이룬 것들에 감사하는 시간을 가져보세요." },
+      // 물병자리 (1/20 ~ 2/18)
+      { no:5, base:"물병자리", el:"바람", q:1, title:"신비의 문턱 (물병 1구간)", kw:"독창", light:"고정관념을 깨고 남들이 못 보는 해법을 떠올립니다.", shadow:"현실과 동떨어진 고집으로 오해를 살 수 있습니다.", advice:"아이디어를 쉬운 언어로 나누면 지지자가 늘어납니다." },
+      { no:6, base:"물병자리", el:"바람", q:2, title:"천재의 별빛 (물병 2구간)", kw:"혁신", light:"지적 호기심이 깊고 미래의 흐름을 빠르게 읽습니다.", shadow:"감정적 교류보다 논리를 앞세워 차갑게 보일 수 있습니다.", advice:"생각을 나누기 전에 상대의 마음부터 공감해 보세요." },
+      { no:7, base:"물병자리", el:"바람", q:3, title:"청춘의 바람 (물병 3구간)", kw:"자유", light:"틀에 갇히지 않은 열린 태도로 사람들과 잘 어울립니다.", shadow:"책임감이 무거워지면 슬며시 거리를 두고 싶어집니다.", advice:"자유는 도망이 아니라 스스로 선택한 약속을 지킬 때 빛납니다." },
+      { no:8, base:"물병자리", el:"바람", q:4, title:"수용의 물결 (물병 4구간)", kw:"포용", light:"다양한 사람과 생각을 편견 없이 받아들이는 그릇이 큽니다.", shadow:"남을 이해하느라 정작 내 기준이 흐려질 수 있습니다.", advice:"내가 지킬 최소한의 원칙을 조용히 세워두세요." },
+      // 물고기자리 (2/19 ~ 3/20)
+      { no:9, base:"물고기자리", el:"물", q:1, title:"감성의 안개 (물고기 1구간)", kw:"직관", light:"말하지 않아도 분위기를 읽고 위로하는 능력이 뛰어납니다.", shadow:"주변의 부정적인 감정에 쉽게 휩쓸릴 수 있습니다.", advice:"내 마음과 남의 마음 사이에 건강한 경계를 그어보세요." },
+      { no:10, base:"물고기자리", el:"물", q:2, title:"영혼의 등불 (물고기 2구간)", kw:"치유", light:"상처받은 이들에게 자연스러운 평안함을 건넵니다.", shadow:"현실의 갈등을 피하고 혼자만의 세계로 숨기 쉽습니다.", advice:"피하고 싶은 일일수록 작게 쪼개어 마주하면 풀립니다." },
+      { no:11, base:"물고기자리", el:"물", q:3, title:"단독자의 바다 (물고기 3구간)", kw:"몰입", light:"한 가지 가치나 예술·공부에 깊이 빠져드는 힘이 있습니다.", shadow:"마음
