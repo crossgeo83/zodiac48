@@ -114,10 +114,7 @@
       box-shadow: var(--shadow);
       white-space: nowrap;
     }
-    .pill-btn.api-on {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .pill-btn.api-on { border-color: var(--accent); color: var(--accent); }
     .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
     .api-panel {
@@ -319,22 +316,42 @@
     .mini-box.shadow-box h4 { color: var(--text); }
     .mini-box p { font-size: 0.86rem; color: var(--text); opacity: 0.9; line-height: 1.58; }
 
-    /* 잘 맞는 별자리 추천 3칸 */
-    .match-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* 상세 추천 별자리 리스트 */
+    .match-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .match-card {
+    .match-detail-card {
       background: var(--el-card, var(--surface-sub));
       border: 1.5px solid var(--el-border, var(--border));
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .match-card .sym { font-size: 1.7rem; color: var(--el-color); line-height: 1.1; }
-    .match-card .name { font-size: 0.86rem; font-weight: 800; margin-top: 4px; color: var(--text); }
-    .match-card .tag { font-size: 0.72rem; color: var(--el-color); font-weight: 700; margin-top: 2px; }
+    .match-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .match-sym {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--el-bg);
+      border: 1.5px solid var(--el-border);
+      color: var(--el-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .match-title-wrap { flex: 1; }
+    .match-title { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .match-tag { font-size: 0.75rem; font-weight: 700; color: var(--el-color); }
+    .match-body { font-size: 0.84rem; line-height: 1.55; color: var(--text); opacity: 0.92; display: flex; flex-direction: column; gap: 4px; }
+    .match-body strong { color: var(--el-color); font-weight: 800; }
 
     .notice-box {
       background: var(--el-bg, var(--accent-soft));
@@ -386,7 +403,7 @@
 
     @media (max-width: 520px) {
       .info-row { grid-template-columns: repeat(2, 1fr); }
-      .form-grid, .split-grid, .match-grid { grid-template-columns: 1fr; }
+      .form-grid, .split-grid { grid-template-columns: 1fr; }
       .compat-pair { grid-template-columns: 1fr; }
       .compat-vs { text-align: center; }
     }
@@ -494,13 +511,13 @@
             <h4>일 · 적성 · 강점이 발휘되는 환경</h4>
             <p id="rCareer"></p>
           </div>
-          <div class="mini-box" style="margin-bottom:12px;">
+          <div class="mini-box" style="margin-bottom:14px;">
             <h4>인간관계 · 사랑의 흐름</h4>
             <p id="rRel"></p>
           </div>
 
-          <div class="card-title" style="margin:14px 0 8px;">잘 맞는 별자리 (상생 · 조화 인연)</div>
-          <div class="match-grid" id="rMatchGrid"></div>
+          <div class="card-title" style="margin:6px 0 10px;">잘 맞는 별자리 상세 추천 (겉 12궁 · 속 48좌)</div>
+          <div class="match-list" id="rMatchList"></div>
         </section>
 
         <section class="card el-panel" id="adviceCard">
@@ -727,20 +744,68 @@
         { name:"사수자리", el:"불", sym:"\u2650\uFE0E" }
       ];
 
-      // 별자리별 잘 맞는 추천 3조합
+      // 12궁 + 48좌 상세 추천 데이터
       const bestMatches = {
-        "염소자리":   [{ n:"처녀자리", t:"안정·신뢰" }, { n:"황소자리", t:"장기·든든" }, { n:"전갈자리", t:"깊은 유대" }],
-        "물병자리":   [{ n:"쌍둥이자리", t:"소통·활력" }, { n:"천칭자리", t:"조화·세련" }, { n:"양자리", t:"자극·열정" }],
-        "물고기자리": [{ n:"게자리", t:"정서·공감" }, { n:"전갈자리", t:"깊은 진심" }, { n:"황소자리", t:"온기·안정" }],
-        "양자리":     [{ n:"사자자리", t:"열정·시너지" }, { n:"사수자리", t:"도전·자유" }, { n:"쌍둥이자리", t:"재치·대화" }],
-        "황소자리":   [{ n:"처녀자리", t:"성실·편안" }, { n:"염소자리", t:"든든·신뢰" }, { n:"물고기자리", t:"온화·안식" }],
-        "쌍둥이자리": [{ n:"천칭자리", t:"세련·조화" }, { n:"물병자리", t:"지적 교감" }, { n:"사자자리", t:"활기·매력" }],
-        "게자리":     [{ n:"전갈자리", t:"깊은 이해" }, { n:"물고기자리", t:"따뜻한 위로" }, { n:"처녀자리", t:"세심·배려" }],
-        "사자자리":   [{ n:"양자리", t:"추진·뜨거움" }, { n:"사수자리", t:"낙관·성장" }, { n:"천칭자리", t:"로맨틱·품격" }],
-        "처녀자리":   [{ n:"황소자리", t:"안정·결실" }, { n:"염소자리", t:"책임·신뢰" }, { n:"게자리", t:"정서·헌신" }],
-        "천칭자리":   [{ n:"쌍둥이자리", t:"유쾌·소통" }, { n:"물병자리", t:"자유·존중" }, { n:"사자자리", t:"화려·매력" }],
-        "전갈자리":   [{ n:"게자리", t:"진심·보호" }, { n:"물고기자리", t:"영혼의 교감" }, { n:"염소자리", t:"신뢰·묵직함" }],
-        "사수자리":   [{ n:"양자리", t:"모험·열정" }, { n:"사자자리", t:"밝음·존중" }, { n:"물병자리", t:"열린 시야" }]
+        "염소자리": [
+          { n:"처녀자리", t:"안정·신뢰", why:"둘 다 현실 감각과 책임감이 강해, 말보다 결과로 서로를 신뢰하게 됩니다.", rel:"연인 · 장기 동업 파트너", warn:"완벽을 추구하다가 감정 표현이 딱딱해질 수 있습니다.", zone:"처녀 2구간(8/31~9/7) · 3구간(9/8~9/15)" },
+          { n:"황소자리", t:"장기·든든", why:"느려도 한결같은 태도가 맞아떨어져 흔들리지 않는 기반을 함께 만듭니다.", rel:"연인 · 평생 지기 친구", warn:"서로 고집이 세면 한 번 틀어졌을 때 풀기까지 오래 걸립니다.", zone:"황소 1구간(4/20~4/27) · 3구간(5/6~5/13)" },
+          { n:"전갈자리", t:"깊은 유대", why:"겉치레 없이 진중한 태도가 통해 어려운 시기일수록 더 단단해집니다.", rel:"인생 멘토 · 깊은 연인", warn:"서로 속마음을 숨기다 오해가 커질 수 있습니다.", zone:"전갈 2구간(10/31~11/7) · 4구간(11/15~11/21)" }
+        ],
+        "물병자리": [
+          { n:"쌍둥이자리", t:"소통·활력", why:"대화의 결이 빠르고 열린 사고방식이 닮아 함께 있으면 지루할 틈이 없습니다.", rel:"절친 · 협업 파트너 · 연인", warn:"머리로만 계산하다 감정적인 위로를 놓치기 쉽습니다.", zone:"쌍둥이 1구간(5/21~5/28) · 4구간(6/14~6/21)" },
+          { n:"천칭자리", t:"조화·세련", why:"서로의 자유와 개인 공간을 존중하면서도 균형 잡힌 관계를 유지합니다.", rel:"연인 · 사교 파트너", warn:"갈등을 피하려다 중요한 속마음을 덮어둘 수 있습니다.", zone:"천칭 2구간(10/1~10/8) · 4구간(10/16~10/22)" },
+          { n:"양자리", t:"자극·열정", why:"물병의 아이디어에 양의 추진력이 더해져 새로운 일을 벌이기 좋습니다.", rel:"프로젝트 동업 · 활력 있는 연인", warn:"속도 차이로 가볍게 부딪힐 수 있습니다.", zone:"양 2구간(3/29~4/5) · 3구간(4/6~4/12)" }
+        ],
+        "물고기자리": [
+          { n:"게자리", t:"정서·공감", why:"말하지 않아도 감정의 결을 빠르게 읽어주어 가장 편한 안식처가 됩니다.", rel:"연인 · 속마음 나누는 친구", warn:"둘 다 감정에 휩쓸리면 현실적인 결정을 미루기 쉽습니다.", zone:"게 2구간(6/29~7/6) · 4구간(7/15~7/22)" },
+          { n:"전갈자리", t:"깊은 진심", why:"가벼운 관계가 아닌 영혼의 교감을 원한다는 점에서 깊이 통합니다.", rel:"깊은 연인 · 단짝 친구", warn:"기대가 커질수록 서운함이나 집착으로 기울기 쉽습니다.", zone:"전갈 1구간(10/23~10/30) · 3구간(11/8~11/14)" },
+          { n:"황소자리", t:"온기·안정", why:"황소의 단단함이 물고기의 흔들리는 마음을 포근하게 잡아줍니다.", rel:"안정적인 연인 · 든든한 조력자", warn:"감성 표현 방식의 차이로 답답함을 느낄 수 있습니다.", zone:"황소 2구간(4/28~5/5) · 4구간(5/14~5/20)" }
+        ],
+        "양자리": [
+          { n:"사자자리", t:"열정·시너지", why:"솔직하고 뜨거운 에너지가 만나 서로의 자신감을 크게 끌어올립니다.", rel:"연인 · 환상의 콤비", warn:"자존심 싸움이 붙으면 둘 다 물러서기 어렵습니다.", zone:"사자 1구간(7/23~7/30) · 3구간(8/8~8/15)" },
+          { n:"사수자리", t:"도전·자유", why:"미래를 향해 직진하는 낙관적인 기질이 맞아 답답함 없이 어울립니다.", rel:"여행·모험 파트너 · 연인", warn:"둘 다 디테일을 놓쳐 실무에서 실수가 생길 수 있습니다.", zone:"사수 2구간(11/30~12/7) · 3구간(12/8~12/14)" },
+          { n:"쌍둥이자리", t:"재치·대화", why:"양의 실행력에 쌍둥이의 아이디어가 붙어 활기찬 관계를 만듭니다.", rel:"친구 같은 연인 · 기획 파트너", warn:"가벼운 말다툼이 잦아질 수 있습니다.", zone:"쌍둥이 2구간(5/29~6/5) · 3구간(6/6~6/13)" }
+        ],
+        "황소자리": [
+          { n:"처녀자리", t:"성실·편안", why:"세심함과 꾸준함이 닮아 일상을 함께할수록 믿음이 깊어집니다.", rel:"안정적인 연인 · 실무 파트너", warn:"잔소리나 고집이 겹치면 분위기가 무거워질 수 있습니다.", zone:"처녀 1구간(8/23~8/30) · 4구간(9/16~9/22)" },
+          { n:"염소자리", t:"든든·신뢰", why:"목표를 향해 묵묵히 쌓아가는 속도가 비슷해 큰 성취를 함께합니다.", rel:"장기 연인 · 사업 동반자", warn:"감정 표현이 적어 무뚝뚝하게 느껴질 수 있습니다.", zone:"염소 2구간(12/30~1/6) · 4구간(1/13~1/19)" },
+          { n:"물고기자리", t:"온화·안식", why:"황소의 안정감 속에 물고기의 부드러움이 스며들어 편안함을 줍니다.", rel:"힐링 연인 · 따뜻한 친구", warn:"결정을 미루다 타이밍을 놓칠 수 있습니다.", zone:"물고기 1구간(2/19~2/26) · 3구간(3/6~3/12)" }
+        ],
+        "쌍둥이자리": [
+          { n:"천칭자리", t:"세련·조화", why:"유쾌한 대화와 균형 잡힌 매너가 잘 맞아 처음부터 어색함이 적습니다.", rel:"연인 · 최고의 수다 친구", warn:"속마음의 갈등을 겉으로 드러내지 않고 넘기기 쉽습니다.", zone:"천칭 1구간(9/23~9/30) · 3구간(10/9~10/15)" },
+          { n:"물병자리", t:"지적 교감", why:"새로운 정보와 독창적인 시선을 공유하며 서로에게 영감을 줍니다.", rel:"동업 파트너 · 친구 같은 연인", warn:"서로 바쁘면 연락과 감정이 소원해지기 쉽습니다.", zone:"물병 2구간(1/28~2/4) · 3구간(2/5~2/11)" },
+          { n:"사자자리", t:"활기·매력", why:"사자의 따뜻한 존재감과 쌍둥이의 재치가 만나 분위기가 밝아집니다.", rel:"활력 있는 연인 · 모임 파트너", warn:"약속의 무게감 차이로 오해가 생길 수 있습니다.", zone:"사자 2구간(7/31~8/7) · 4구간(8/16~8/22)" }
+        ],
+        "게자리": [
+          { n:"전갈자리", t:"깊은 이해", why:"겉으로 드러내지 않는 진심과 의리를 누구보다 잘 알아줍니다.", rel:"깊은 연인 · 든든한 내 편", warn:"상처를 오래 기억해 감정의 골이 깊어질 수 있습니다.", zone:"전갈 2구간(10/31~11/7) · 3구간(11/8~11/14)" },
+          { n:"물고기자리", t:"따뜻한 위로", why:"서로의 기분과 아픔을 말없이 보듬어 주는 부드러운 조합입니다.", rel:"정서적 연인 · 힐링 친구", warn:"현실적인 문제 앞에서 둘 다 흔들릴 수 있습니다.", zone:"물고기 2구간(2/27~3/5) · 4구간(3/13~3/20)" },
+          { n:"처녀자리", t:"세심·배려", why:"작은 것까지 챙겨주는 성실함이 게자리의 불안함을 덜어줍니다.", rel:"신뢰 깊은 연인 · 생활 파트너", warn:"예민해질 때 날카로운 말로 상처를 줄 수 있습니다.", zone:"처녀 2구간(8/31~9/7) · 4구간(9/16~9/22)" }
+        ],
+        "사자자리": [
+          { n:"양자리", t:"추진·뜨거움", why:"둘 다 솔직하고 당당한 기질이라 서로를 존중하며 시원하게 어울립니다.", rel:"연인 · 열정적인 파트너", warn:"감정이 달아오를 때 양보 없이 부딪힐 수 있습니다.", zone:"양 1구간(3/21~3/28) · 3구간(4/6~4/12)" },
+          { n:"사수자리", t:"낙관·성장", why:"큰 그림을 보고 웃으며 앞으로 나아가는 밝은 에너지가 잘 맞습니다.", rel:"동반자형 연인 · 인생 친구", warn:"현실적인 세밀함을 놓쳐 마무리가 약해질 수 있습니다.", zone:"사수 1구간(11/22~11/29) · 4구간(12/15~12/21)" },
+          { n:"천칭자리", t:"로맨틱·품격", why:"사자의 리더십을 천칭이 부드럽게 감싸주어 균형이 좋습니다.", rel:"매력적인 연인 · 사교 콤비", warn:"상대의 시선을 의식하다 솔직함을 잃을 수 있습니다.", zone:"천칭 1구간(9/23~9/30) · 2구간(10/1~10/8)" }
+        ],
+        "처녀자리": [
+          { n:"황소자리", t:"안정·결실", why:"현실적이고 성실한 태도가 맞아떨어져 믿고 맡길 수 있는 사이입니다.", rel:"장기 연인 · 실무 파트너", warn:"변화를 두려워해 관계가 정체될 수 있습니다.", zone:"황소 2구간(4/28~5/5) · 3구간(5/6~5/13)" },
+          { n:"염소자리", t:"책임·신뢰", why:"서로의 원칙과 노력을 인정해 주어 시간이 갈수록 단단해집니다.", rel:"안정적인 연인 · 사업 동반자", warn:"지나치게 엄격한 잣대로 서로를 피곤하게 할 수 있습니다.", zone:"염소 1구간(12/22~12/29) · 3구간(1/7~1/12)" },
+          { n:"게자리", t:"정서·헌신", why:"처녀의 세심함을 게자리가 따뜻하게 감사해 주어 보람이 큽니다.", rel:"다정한 연인 · 가족 같은 친구", warn:"서운함을 속으로 삭이다 한꺼번에 터질 수 있습니다.", zone:"게 1구간(6/22~6/28) · 3구간(7/7~7/14)" }
+        ],
+        "천칭자리": [
+          { n:"쌍둥이자리", t:"유쾌·소통", why:"센스와 대화 감각이 잘 맞아 함께 있을 때 스트레스가 적습니다.", rel:"친구 같은 연인 · 소통 파트너", warn:"진지한 갈등을 피하고 가볍게 넘기려 할 수 있습니다.", zone:"쌍둥이 1구간(5/21~5/28) · 4구간(6/14~6/21)" },
+          { n:"물병자리", t:"자유·존중", why:"지나친 간섭 없이 서로의 영역을 지켜주어 오래도록 편합니다.", rel:"지적 파트너 · 성숙한 연인", warn:"감정적인 밀착감이 부족해 거리감을 느낄 수 있습니다.", zone:"물병 1구간(1/20~1/27) · 4구간(2/12~2/18)" },
+          { n:"사자자리", t:"화려·매력", why:"사자의 당당함이 천칭의 매력을 돋보이게 해 시너지가 큽니다.", rel:"시선 끄는 연인 · 협업 콤비", warn:"인정받고 싶은 욕구가 충돌할 수 있습니다.", zone:"사자 3구간(8/8~8/15) · 4구간(8/16~8/22)" }
+        ],
+        "전갈자리": [
+          { n:"게자리", t:"진심·보호", why:"감정의 깊이가 비슷하고 한 번 내 사람이라 여기면 끝까지 지킵니다.", rel:"진중한 연인 · 평생 친구", warn:"감정 기복이 겹칠 때 분위기가 무거워질 수 있습니다.", zone:"게 2구간(6/29~7/6) · 4구간(7/15~7/22)" },
+          { n:"물고기자리", t:"영혼의 교감", why:"직관과 감성이 깊게 맞닿아 설명하지 않아도 마음이 통합니다.", rel:"깊은 연인 · 정신적 동반자", warn:"현실의 경계가 흐려져 서로에게 의지하기만 할 수 있습니다.", zone:"물고기 1구간(2/19~2/26) · 3구간(3/6~3/12)" },
+          { n:"염소자리", t:"신뢰·묵직함", why:"가벼움을 싫어하고 본질을 보는 눈이 같아 존경심이 쌓입니다.", rel:"든든한 연인 · 전략 파트너", warn:"속마음을 열지 않아 거리감이 생길 수 있습니다.", zone:"염소 2구간(12/30~1/6) · 3구간(1/7~1/12)" }
+        ],
+        "사수자리": [
+          { n:"양자리", t:"모험·열정", why:"시원시원한 행동력과 낙관성이 닮아 에너지가 배가됩니다.", rel:"연인 · 활동적인 파트너", warn:"성급한 말과 결정으로 마찰이 생길 수 있습니다.", zone:"양 2구간(3/29~4/5) · 4구간(4/13~4/19)" },
+          { n:"사자자리", t:"밝음·존중", why:"서로의 꿈과 배포를 크게 응원해 주는 긍정적인 조합입니다.", rel:"멋진 연인 · 성장 동반자", warn:"자존심이 강해 사과를 미루기 쉽습니다.", zone:"사자 1구간(7/23~7/30) · 2구간(7/31~8/7)" },
+          { n:"물병자리", t:"열린 시야", why:"고정관념 없이 미래와 자유를 이야기할 때 가장 잘 통합니다.", rel:"지적 동반자 · 자유로운 연인", warn:"구속을 싫어해 관계의 깊이가 얕아질 수 있습니다.", zone:"물병 1구간(1/20~1/27) · 3구간(2/5~2/11)" }
+        ]
       };
 
       function polar(cx, cy, r, deg) {
@@ -956,19 +1021,29 @@
         document.getElementById("rCareer").textContent = meta.career;
         document.getElementById("rRel").textContent = meta.rel;
 
-        // 잘 맞는 별자리 3곳 렌더링
-        const matchGrid = document.getElementById("rMatchGrid");
-        matchGrid.innerHTML = "";
+        // 상세 추천 별자리 3곳 렌더링 (12궁 기호 + 이유 + 관계 + 주의 + 48좌 추천 구간)
+        const matchList = document.getElementById("rMatchList");
+        matchList.innerHTML = "";
         const mList = bestMatches[info.base] || [];
         mList.forEach(function (item) {
           const targetMeta = signMeta[item.n];
-          const div = document.createElement("div");
-          div.className = "match-card " + targetMeta.elClass;
-          div.innerHTML =
-            `<div class="sym symbol-text">${targetMeta.sym}</div>` +
-            `<div class="name">${item.n}</div>` +
-            `<div class="tag">${item.t}</div>`;
-          matchGrid.appendChild(div);
+          const card = document.createElement("div");
+          card.className = "match-detail-card " + targetMeta.elClass;
+          card.innerHTML =
+            `<div class="match-head">` +
+              `<div class="match-sym symbol-text">${targetMeta.sym}</div>` +
+              `<div class="match-title-wrap">` +
+                `<div class="match-title">${item.n}</div>` +
+                `<div class="match-tag">${item.t}</div>` +
+              `</div>` +
+            `</div>` +
+            `<div class="match-body">` +
+              `<div><strong>시너지:</strong> ${item.why}</div>` +
+              `<div><strong>어울리는 관계:</strong> ${item.rel}</div>` +
+              `<div><strong>주의 포인트:</strong> ${item.warn}</div>` +
+              `<div><strong>특히 잘 맞는 48좌 구간:</strong> ${item.zone}</div>` +
+            `</div>`;
+          matchList.appendChild(card);
         });
 
         document.getElementById("rNotice").textContent =
