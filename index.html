@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>48별자리(48좌) 정밀 분석 & 궁합</title>
   <style>
-    /* ===== 7색 테마 & 라이트/다크 변수 ===== */
     :root {
       --bg: #f7f5f0;
       --surface: #ffffff;
@@ -47,7 +46,6 @@
     }
     .container { max-width: 680px; margin: 0 auto; }
 
-    /* 헤더 & 테마 스위처 */
     header {
       display: flex;
       justify-content: space-between;
@@ -74,7 +72,6 @@
     }
     .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
-    /* 탭 메뉴 */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -94,7 +91,6 @@
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .tab-btn.active {
       background: var(--surface);
@@ -102,7 +98,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    /* 카드 공통 */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -116,10 +111,8 @@
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 12px;
-      letter-spacing: 0.02em;
     }
 
-    /* 입력 폼 */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -145,7 +138,7 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .person-box-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .person-box-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
     .submit-btn {
       width: 100%;
       background: var(--accent);
@@ -157,9 +150,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .submit-btn:hover { opacity: 0.92; }
 
-    /* 결과 영역 */
     .hidden { display: none; }
     .hero-badge {
       display: inline-block;
@@ -224,13 +215,11 @@
       </button>
     </header>
 
-    <!-- 탭 전환 -->
     <div class="tabs">
       <button class="tab-btn active" type="button" data-tab="single">개인 48좌 분석</button>
       <button class="tab-btn" type="button" data-tab="compat">두 사람 궁합</button>
     </div>
 
-    <!-- [탭 1] 개인 분석 -->
     <div id="tab-single">
       <section class="card">
         <div class="card-title">생일 입력 (양력 기준)</div>
@@ -260,32 +249,17 @@
           <div class="hero-main" id="rTitle">48좌 제목</div>
           <div class="hero-sub" id="rSub">양력 1월 1일 · 홍길동님</div>
           <div class="info-row">
-            <div class="info-item">
-              <div class="label">원소</div>
-              <div class="value" id="rElement">흙</div>
-            </div>
-            <div class="info-item">
-              <div class="label">구간 번호</div>
-              <div class="value" id="rNo">1 / 48</div>
-            </div>
-            <div class="info-item">
-              <div class="label">핵심 키워드</div>
-              <div class="value" id="rKeyword">결단</div>
-            </div>
+            <div class="info-item"><div class="label">원소</div><div class="value" id="rElement">흙</div></div>
+            <div class="info-item"><div class="label">구간 번호</div><div class="value" id="rNo">1 / 48</div></div>
+            <div class="info-item"><div class="label">핵심 키워드</div><div class="value" id="rKeyword">결단</div></div>
           </div>
         </section>
 
         <section class="card">
           <div class="card-title">3단계 · 타고난 빛(강점)과 그림자(주의점)</div>
           <div class="split-grid">
-            <div class="mini-box">
-              <h4>빛 · 타고난 강점</h4>
-              <p id="rLight"></p>
-            </div>
-            <div class="mini-box">
-              <h4>그림자 · 흔들리기 쉬운 지점</h4>
-              <p id="rShadow"></p>
-            </div>
+            <div class="mini-box"><h4>빛 · 타고난 강점</h4><p id="rLight"></p></div>
+            <div class="mini-box"><h4>그림자 · 흔들리기 쉬운 지점</h4><p id="rShadow"></p></div>
           </div>
         </section>
 
@@ -299,7 +273,6 @@
       </div>
     </div>
 
-    <!-- [탭 2] 두 사람 궁합 -->
     <div id="tab-compat" class="hidden">
       <section class="card">
         <div class="card-title">두 사람의 양력 생일 입력</div>
@@ -307,10 +280,7 @@
           <div class="person-box">
             <div class="person-box-title">첫 번째 사람 (나)</div>
             <div class="form-grid" style="margin-bottom:0;">
-              <div class="field full">
-                <label for="cName1">이름 / 닉네임</label>
-                <input type="text" id="cName1" value="홍길동" />
-              </div>
+              <div class="field full"><label for="cName1">이름 / 닉네임</label><input type="text" id="cName1" value="홍길동" /></div>
               <div class="field"><label for="cMonth1">출생 월</label><select id="cMonth1"></select></div>
               <div class="field"><label for="cDay1">출생 일</label><select id="cDay1"></select></div>
             </div>
@@ -318,10 +288,7 @@
           <div class="person-box">
             <div class="person-box-title">두 번째 사람 (상대방)</div>
             <div class="form-grid" style="margin-bottom:0;">
-              <div class="field full">
-                <label for="cName2">이름 / 닉네임</label>
-                <input type="text" id="cName2" value="임꺽정" />
-              </div>
+              <div class="field full"><label for="cName2">이름 / 닉네임</label><input type="text" id="cName2" value="임꺽정" /></div>
               <div class="field"><label for="cMonth2">출생 월</label><select id="cMonth2"></select></div>
               <div class="field"><label for="cDay2">출생 일</label><select id="cDay2"></select></div>
             </div>
@@ -338,14 +305,8 @@
             <div class="score-label" id="cSummary">서로의 빈틈을 채워주는 상생 인연</div>
           </div>
           <div class="split-grid" style="margin-bottom:12px;">
-            <div class="mini-box">
-              <h4 id="cP1Title">나</h4>
-              <p id="cP1Desc"></p>
-            </div>
-            <div class="mini-box">
-              <h4 id="cP2Title">상대방</h4>
-              <p id="cP2Desc"></p>
-            </div>
+            <div class="mini-box"><h4 id="cP1Title">나</h4><p id="cP1Desc"></p></div>
+            <div class="mini-box"><h4 id="cP2Title">상대방</h4><p id="cP2Desc"></p></div>
           </div>
           <div class="advice-box">
             <strong>관계가 더 깊어지는 개운·소통 팁</strong>
@@ -357,77 +318,213 @@
   </div>
 
   <script>
-    // ===== 1. 테마 전환 (라이트/다크 + 7색 단일 버튼) =====
-    const accents = [
-      { id: "blue", name: "바다청색" }, { id: "red", name: "붉은색" },
-      { id: "yellow", name: "노란색" }, { id: "charcoal", name: "차콜" },
-      { id: "ivory", name: "아이보리" }, { id: "green", name: "초록색" },
-      { id: "purple", name: "보라색" }
-    ];
-    let modeIdx = 1, accentIdx = 0;
-    const themeBtn = document.getElementById("themeBtn");
-    const themeLabel = document.getElementById("themeLabel");
-    function applyTheme() {
-      const mode = modeIdx === 0 ? "light" : "dark";
-      document.documentElement.setAttribute("data-mode", mode);
-      document.documentElement.setAttribute("data-accent", accents[accentIdx].id);
-      themeLabel.textContent = `${mode === "dark" ? "다크" : "라이트"} · ${accents[accentIdx].name}`;
-    }
-    themeBtn.addEventListener("click", () => {
-      accentIdx = (accentIdx + 1) % accents.length;
-      if (accentIdx === 0) modeIdx = modeIdx === 0 ? 1 : 0;
-      applyTheme();
-    });
-    applyTheme();
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. 테마 전환
+      const accents = [
+        { id: "blue", name: "바다청색" }, { id: "red", name: "붉은색" },
+        { id: "yellow", name: "노란색" }, { id: "charcoal", name: "차콜" },
+        { id: "ivory", name: "아이보리" }, { id: "green", name: "초록색" },
+        { id: "purple", name: "보라색" }
+      ];
+      let modeIdx = 1, accentIdx = 0;
+      const themeBtn = document.getElementById("themeBtn");
+      const themeLabel = document.getElementById("themeLabel");
 
-    // ===== 2. 탭 전환 =====
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.getElementById("tab-single").classList.toggle("hidden", tab !== "single");
-        document.getElementById("tab-compat").classList.toggle("hidden", tab !== "compat");
+      function applyTheme() {
+        const mode = modeIdx === 0 ? "light" : "dark";
+        document.documentElement.setAttribute("data-mode", mode);
+        document.documentElement.setAttribute("data-accent", accents[accentIdx].id);
+        themeLabel.textContent = (mode === "dark" ? "다크" : "라이트") + " · " + accents[accentIdx].name;
+      }
+      themeBtn.addEventListener("click", function () {
+        accentIdx = (accentIdx + 1) % accents.length;
+        if (accentIdx === 0) modeIdx = modeIdx === 0 ? 1 : 0;
+        applyTheme();
+      });
+      applyTheme();
+
+      // 2. 탭 전환
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          document.getElementById("tab-single").classList.toggle("hidden", tab !== "single");
+          document.getElementById("tab-compat").classList.toggle("hidden", tab !== "compat");
+        });
+      });
+
+      // 3. 날짜 드롭다운
+      function initDateSelect(mId, dId, defaultM, defaultD) {
+        const mSel = document.getElementById(mId);
+        const dSel = document.getElementById(dId);
+        mSel.innerHTML = "";
+        for (let m = 1; m <= 12; m++) {
+          mSel.appendChild(new Option(m + "월", m));
+        }
+        function update() {
+          const m = Number(mSel.value);
+          const maxD = [0,31,29,31,30,31,30,31,31,30,31,30,31][m];
+          const prev = Number(dSel.value) || defaultD;
+          dSel.innerHTML = "";
+          for (let d = 1; d <= maxD; d++) {
+            dSel.appendChild(new Option(d + "일", d));
+          }
+          dSel.value = Math.min(prev, maxD);
+        }
+        mSel.addEventListener("change", update);
+        mSel.value = defaultM;
+        update();
+      }
+      initDateSelect("sMonth", "sDay", 3, 15);
+      initDateSelect("cMonth1", "cDay1", 3, 15);
+      initDateSelect("cMonth2", "cDay2", 7, 25);
+
+      // 4. 48좌 데이터
+      const data48 = [
+        { no:1, base:"염소자리", el:"흙", q:1, title:"예언자의 경계 (염소 1구간)", kw:"비전", light:"사수자리의 넓은 시야와 염소자리의 실행력을 겸비했습니다.", shadow:"이상과 현실 사이에서 조바심이 날 수 있습니다.", advice:"큰 뜻은 품되 발밑의 작은 약속부터 지켜나가세요." },
+        { no:2, base:"염소자리", el:"흙", q:2, title:"지배자의 기둥 (염소 2구간)", kw:"책임", light:"흔들리지 않는 집중력으로 조직과 가족의 중심을 잡습니다.", shadow:"혼자 다 짊어지려다 마음이 지치기 쉽습니다.", advice:"도움을 청하는 것은 약함이 아니라 지혜로운 리더십입니다." },
+        { no:3, base:"염소자리", el:"흙", q:3, title:"결단의 주춧돌 (염소 3구간)", kw:"결단", light:"위기 상황에서 누구보다 침착하게 답을 찾아냅니다.", shadow:"결과를 중시하다 주변의 감정을 놓칠 수 있습니다.", advice:"맞는 말보다 따뜻한 말 한마디가 더 큰 복을 부릅니다." },
+        { no:4, base:"염소자리", el:"흙", q:4, title:"완성의 봉우리 (염소 4구간)", kw:"성취", light:"긴 시간 공들인 일을 반드시 결실로 맺는 끈기가 있습니다.", shadow:"완벽하지 않으면 스스로를 몰아붙이는 경향이 있습니다.", advice:"잠시 멈춰 이미 이룬 것들에 감사하는 시간을 가져보세요." },
+        { no:5, base:"물병자리", el:"바람", q:1, title:"신비의 문턱 (물병 1구간)", kw:"독창", light:"고정관념을 깨고 남들이 못 보는 해법을 떠올립니다.", shadow:"현실과 동떨어진 고집으로 오해를 살 수 있습니다.", advice:"아이디어를 쉬운 언어로 나누면 지지자가 늘어납니다." },
+        { no:6, base:"물병자리", el:"바람", q:2, title:"천재의 별빛 (물병 2구간)", kw:"혁신", light:"지적 호기심이 깊고 미래의 흐름을 빠르게 읽습니다.", shadow:"감정적 교류보다 논리를 앞세워 차갑게 보일 수 있습니다.", advice:"생각을 나누기 전에 상대의 마음부터 공감해 보세요." },
+        { no:7, base:"물병자리", el:"바람", q:3, title:"청춘의 바람 (물병 3구간)", kw:"자유", light:"틀에 갇히지 않은 열린 태도로 사람들과 잘 어울립니다.", shadow:"책임감이 무거워지면 슬며시 거리를 두고 싶어집니다.", advice:"자유는 도망이 아니라 스스로 선택한 약속을 지킬 때 빛납니다." },
+        { no:8, base:"물병자리", el:"바람", q:4, title:"수용의 물결 (물병 4구간)", kw:"포용", light:"다양한 사람과 생각을 편견 없이 받아들이는 그릇이 큽니다.", shadow:"남을 이해하느라 정작 내 기준이 흐려질 수 있습니다.", advice:"내가 지킬 최소한의 원칙을 조용히 세워두세요." },
+        { no:9, base:"물고기자리", el:"물", q:1, title:"감성의 안개 (물고기 1구간)", kw:"직관", light:"말하지 않아도 분위기를 읽고 위로하는 능력이 뛰어납니다.", shadow:"주변의 부정적인 감정에 쉽게 휩쓸릴 수 있습니다.", advice:"내 마음과 남의 마음 사이에 건강한 경계를 그어보세요." },
+        { no:10, base:"물고기자리", el:"물", q:2, title:"영혼의 등불 (물고기 2구간)", kw:"치유", light:"상처받은 이들에게 자연스러운 평안함을 건넵니다.", shadow:"현실의 갈등을 피하고 혼자만의 세계로 숨기 쉽습니다.", advice:"피하고 싶은 일일수록 작게 쪼개어 마주하면 풀립니다." },
+        { no:11, base:"물고기자리", el:"물", q:3, title:"단독자의 바다 (물고기 3구간)", kw:"몰입", light:"한 가지 가치나 예술·공부에 깊이 빠져드는 힘이 있습니다.", shadow:"마음속 기대가 커서 실망감도 크게 느끼기 쉽습니다.", advice:"기대 대신 감사를 앞세우면 인연이 훨씬 편안해집니다." },
+        { no:12, base:"물고기자리", el:"물", q:4, title:"재탄생의 새벽 (물고기 4구간)", kw:"도약", light:"끝과 시작의 기운을 동시에 품어 회복탄력성이 강합니다.", shadow:"결정을 앞두고 망설이다 타이밍을 놓칠 수 있습니다.", advice:"직관이 가리키는 첫 걸음을 가볍게 내디뎌 보세요." },
+        { no:13, base:"양자리", el:"불", q:1, title:"어린 불꽃 (양 1구간)", kw:"시작", light:"두려움 없이 새로운 문을 여는 순수한 열정이 있습니다.", shadow:"초반 의욕에 비해 뒷심이 약해지기 쉽습니다.", advice:"속도를 조금 줄이고 끝까지 가는 리듬을 만들어 보세요." },
+        { no:14, base:"양자리", el:"불", q:2, title:"별의 개척자 (양 2구간)", kw:"추진", light:"막힌 길을 뚫고 스스로 판을 만드는 리더형 기질입니다.", shadow:"타인의 의견을 간섭으로 여기기 쉽습니다.", advice:"혼자 빨리 가는 것보다 함께 멀리 가는 힘을 키워보세요." },
+        { no:15, base:"양자리", el:"불", q:3, title:"힘의 정점 (양 3구간)", kw:"용기", light:"옳다고 믿는 일에 온 힘을 쏟아 결과를 끌어냅니다.", shadow:"승부욕이 과해져 불필요한 마찰을 만들 수 있습니다.", advice:"이기려 하기보다 덕을 남길 때 진짜 승리자가 됩니다." },
+        { no:16, base:"양자리", el:"불", q:4, title:"개척의 능선 (양 4구간)", kw:"실행", light:"생각을 즉시 행동으로 옮기는 현실 감각이 뛰어납니다.", shadow:"조급함 때문에 실수를 반복할 수 있습니다.", advice:"결정 전 딱 세 번 호흡하는 습관이 큰 액을 막아줍니다." },
+        { no:17, base:"황소자리", el:"흙", q:1, title:"권력의 대지 (황소 1구간)", kw:"안정", light:"묵직한 존재감으로 주변에 믿음을 줍니다.", shadow:"한번 정한 생각을 바꾸지 않아 답답해 보일 수 있습니다.", advice:"유연함은 신념을 버리는 것이 아니라 더 단단해지는 과정입니다." },
+        { no:18, base:"황소자리", el:"흙", q:2, title:"현현의 정원 (황소 2구간)", kw:"풍요", light:"꾸준한 노력으로 실질적인 안정과 성과를 일궈냅니다.", shadow:"익숙한 것에 안주해 새로운 기회를 지나칠 수 있습니다.", advice:"작은 불편함을 기꺼이 받아들일 때 운이 열립니다." },
+        { no:19, base:"황소자리", el:"흙", q:3, title:"스승의 숲 (황소 3구간)", kw:"신뢰", light:"경험을 차곡차곡 쌓아 타인에게 든든한 길잡이가 됩니다.", shadow:"마음에 들지 않아도 꾹 참다 한 번에 폭발하기 쉽습니다.", advice:"서운함은 쌓아두기 전에 담백하게 표현하세요." },
+        { no:20, base:"황소자리", el:"흙", q:4, title:"활력의 열매 (황소 4구간)", kw:"끈기", light:"느려 보여도 결국 가장 먼저 결승선에 도달하는 힘입니다.", shadow:"소유욕이나 집착이 강해지면 마음이 무거워집니다.", advice:"나눌수록 커지는 복의 원리를 일상에서 실험해 보세요." },
+        { no:21, base:"쌍둥이자리", el:"바람", q:1, title:"에너지의 교차 (쌍둥이 1구간)", kw:"소통", light:"어디서나 대화를 이끌고 사람 사이를 매끄럽게 잇습니다.", shadow:"에너지가 분산되어 중요한 일을 놓치기 쉽습니다.", advice:"하루에 가장 중요한 일 한 가지만 먼저 매듭지어 보세요." },
+        { no:22, base:"쌍둥이자리", el:"바람", q:2, title:"새 언어의 전령 (쌍둥이 2구간)", kw:"재치", light:"복잡한 개념도 쉽고 재미있게 풀어내는 능력이 있습니다.", shadow:"말이 앞서 약속의 무게가 가벼워 보일 수 있습니다.", advice:"가벼운 농담 뒤에도 진심 어린 책임감을 보여주세요." },
+        { no:23, base:"쌍둥이자리", el:"바람", q:3, title:"추적자의 시선 (쌍둥이 3구간)", kw:"호기심", light:"정보를 빠르게 습득하고 변화에 민첩하게 적응합니다.", shadow:"생각이 많아져 불필요한 걱정까지 키우기 쉽습니다.", advice:"머리가 복잡할 때는 몸을 움직이거나 글로 적어 비워내세요." },
+        { no:24, base:"쌍둥이자리", el:"바람", q:4, title:"마법의 연결 (쌍둥이 4구간)", kw:"기지", light:"서로 다른 분야를 연결해 새로운 가치를 창조합니다.", shadow:"깊이보다 넓이에 치우쳐 쉽게 싫증을 낼 수 있습니다.", advice:"한 우물을 깊게 파는 경험이 재능을 보석으로 바꿉니다." },
+        { no:25, base:"게자리", el:"물", q:1, title:"마법의 품 (게 1구간)", kw:"보호", light:"소중한 사람들을 끝까지 지키려는 따뜻한 헌신이 있습니다.", shadow:"상처받을까 봐 먼저 마음을 닫고 방어할 수 있습니다.", advice:"열린 마음이 때로 아파도 더 큰 인연을 불러옵니다." },
+        { no:26, base:"게자리", el:"물", q:2, title:"공감의 파도 (게 2구간)", kw:"정서", light:"타인의 아픔을 내 일처럼 헤아리는 깊은 온기가 있습니다.", shadow:"과거의 서운함을 오래 간직해 스스로를 괴롭히기 쉽습니다.", advice:"지나간 일은 흘려보내고 오늘의 평안을 선택하세요." },
+        { no:27, base:"게자리", el:"물", q:3, title:"비관습의 샘 (게 3구간)", kw:"직감", light:"겉은 부드럽지만 속에는 누구보다 강한 신념이 있습니다.", shadow:"기분 변화에 따라 판단이 흔들릴 수 있습니다.", advice:"중요한 결정은 감정이 가라앉은 다음 날 내려보세요." },
+        { no:28, base:"게자리", el:"물", q:4, title:"진동의 물결 (게 4구간)", kw:"헌신", light:"조용한 배려로 공동체의 분위기를 따뜻하게 바꿉니다.", shadow:"남을 챙기다 정작 내 마음을 돌보지 못할 수 있습니다.", advice:"나 자신을 먼저 아껴야 다른 사람도 오래 도울 수 있습니다." },
+        { no:29, base:"사자자리", el:"불", q:1, title:"진동의 태양 (사자 1구간)", kw:"존재감", light:"가만히 있어도 주변의 시선을 끄는 밝은 기운이 있습니다.", shadow:"인정받지 못하면 크게 위축되거나 화가 날 수 있습니다.", advice:"타인의 박수보다 스스로의 떳떳함에 중심을 두세요." },
+        { no:30, base:"사자자리", el:"불", q:2, title:"권위의 왕관 (사자 2구간)", kw:"자신감", light:"대담한 결단력과 관대한 태도로 사람을 끌어모읍니다.", shadow:"자존심 때문에 사과할 타이밍을 놓치기 쉽습니다.", advice:"먼저 고개를 숙일 줄 아는 용기가 진짜 큰 그릇입니다." },
+        { no:31, base:"사자자리", el:"불", q:3, title:"균형된 힘 (사자 3구간)", kw:"지도력", light:"강한 열정과 책임감을 조화롭게 다룰 줄 압니다.", shadow:"모든 것을 직접 통제하려다 피로해질 수 있습니다.", advice:"주변 사람에게 역할을 맡기고 믿고 기다려보세요." },
+        { no:32, base:"사자자리", el:"불", q:4, title:"노출의 광휘 (사자 4구간)", kw:"표현", light:"자신의 재능과 생각을 당당하게 펼쳐 영감을 줍니다.", shadow:"비판에 지나치게 민감하게 반응할 수 있습니다.", advice:"쓴소리를 나를 깎는 말이 아닌, 다듬는 숫돌로 여겨보세요." },
+        { no:33, base:"처녀자리", el:"흙", q:1, title:"체계의 등불 (처녀 1구간)", kw:"분석", light:"복잡한 문제를 정확하게 파악하고 질서를 세웁니다.", shadow:"지나친 비판으로 주변 사람을 긴장시킬 수 있습니다.", advice:"분석은 돕기 위해 쓰고, 말은 부드럽게 건네보세요." },
+        { no:34, base:"처녀자리", el:"흙", q:2, title:"수수께끼의 열쇠 (처녀 2구간)", kw:"성실", light:"작은 디테일까지 꼼꼼하게 챙겨 높은 완성도를 만듭니다.", shadow:"스스로에게 너무 엄격해 늘 부족하다고 느끼기 쉽습니다.", advice:"완벽함보다 오늘 해낸 작은 성취를 칭찬해 주세요." },
+        { no:35, base:"처녀자리", el:"흙", q:3, title:"문자의 질서 (처녀 3구간)", kw:"원칙", light:"투명한 기준과 정직함으로 깊은 신뢰를 쌓습니다.", shadow:"원칙을 고수하다 예외 상황을 받아들이기 힘들 수 있습니다.", advice:"법도와 질서 안에 사람의 온기를 한 스푼 더해 보세요." },
+        { no:36, base:"처녀자리", el:"흙", q:4, title:"아름다움의 균형 (처녀 4구간)", kw:"봉사", light:"실질적인 도움으로 타인의 삶을 편안하게 만듭니다.", shadow:"사소한 걱정으로 밤잠을 설치기 쉽습니다.", advice:"내가 바꿀 수 없는 일은 하늘에 맡기는 연습을 하세요." },
+        { no:37, base:"천칭자리", el:"바람", q:1, title:"완벽의 저울 (천칭 1구간)", kw:"조화", light:"세련된 감각과 공정한 태도로 갈등을 부드럽게 풉니다.", shadow:"양쪽 눈치를 보느라 결정이 늦어지기 쉽습니다.", advice:"모든 사람을 만족시킬 수 없다는 사실을 편하게 받아들이세요." },
+        { no:38, base:"천칭자리", el:"바람", q:2, title:"사회의 거울 (천칭 2구간)", kw:"균형", light:"관계의 거리를 적절히 유지하며 품격 있는 인연을 쌓습니다.", shadow:"거절을 못 해 속으로 곪아갈 수 있습니다.", advice:"정중한 거절은 관계를 깨는 것이 아니라 지키는 힘입니다." },
+        { no:39, base:"천칭자리", el:"바람", q:3, title:"극장의 무대 (천칭 3구간)", kw:"매력", light:"사람을 기분 좋게 만드는 유머와 매너가 뛰어납니다.", shadow:"겉모습과 평판에 신경 쓰다 진짜 내 마음을 잊을 수 있습니다.", advice:"남에게 어떻게 보일까보다 내가 편안한 선택을 하세요." },
+        { no:40, base:"천칭자리", el:"바람", q:4, title:"드라마의 전환 (천칭 4구간)", kw:"연결", light:"상반된 의견을 하나로 묶어 합의점을 이끌어냅니다.", shadow:"갈등 자체를 피하려다 문제가 커질 수 있습니다.", advice:"불편한 대화도 진심으로 나누면 더 단단한 신뢰가 됩니다." },
+        { no:41, base:"전갈자리", el:"물", q:1, title:"비판의 통찰 (전갈 1구간)", kw:"본질", light:"겉치레에 속지 않고 숨겨진 진실을 꿰뚫어 봅니다.", shadow:"의심이 커지면 믿을 사람마저 밀어낼 수 있습니다.", advice:"경계심은 지혜로 남기되, 선한 의도에도 문을 열어주세요." },
+        { no:42, base:"전갈자리", el:"물", q:2, title:"강도의 심연 (전갈 2구간)", kw:"집중", light:"목표를 정하면 흔들리지 않고 끝까지 파고듭니다.", shadow:"한번 틀어지면 극단적으로 돌아서기 쉽습니다.", advice:"감정이 뜨거울수록 한 걸음 물러나 바라보는 연습을 하세요." },
+        { no:43, base:"전갈자리", el:"물", q:3, title:"깊이의 우물 (전갈 3구간)", kw:"진심", light:"표면적인 관계보다 깊은 영혼의 유대를 소중히 여깁니다.", shadow:"과거의 상처를 오래 되새김질하며 에너지를 소모합니다.", advice:"놓아주어야 새로운 복이 들어올 자리가 생깁니다." },
+        { no:44, base:"전갈자리", el:"물", q:4, title:"혁명의 불씨 (전갈 4구간)", kw:"변화", light:"위기를 기회로 뒤집고 새롭게 태어나는 힘이 강합니다.", shadow:"주변까지 강하게 바꾸려다 마찰이 생길 수 있습니다.", advice:"세상을 바꾸기 전에 내 마음 한 뼘을 먼저 다스려 보세요." },
+        { no:45, base:"사수자리", el:"불", q:1, title:"독립의 화살 (사수 1구간)", kw:"탐구", light:"높은 이상과 열린 마음으로 새로운 세계를 개척합니다.", shadow:"디테일을 놓쳐 실무에서 실수가 생길 수 있습니다.", advice:"멀리 쏘는 화살일수록 시위를 당기는 손끝이 정교해야 합니다." },
+        { no:46, base:"사수자리", el:"불", q:2, title:"기원의 숲 (사수 2구간)", kw:"철학", light:"삶의 의미와 진리를 찾으려는 깊은 탐구심이 있습니다.", shadow:"내 신념을 너무 강하게 밀어붙여 독선적으로 보일 수 있습니다.", advice:"다양한 길도 존중할 때 진짜 지혜가 완성됩니다." },
+        { no:47, base:"사수자리", el:"불", q:3, title:"거인의 걸음 (사수 3구간)", kw:"도약", light:"낙관적인 에너지로 주변 사람들에게 희망을 전합니다.", shadow:"직설적인 말투로 의도치 않게 상처를 줄 수 있습니다.", advice:"솔직함에 배려를 더하면 말 한마디가 큰 덕이 됩니다." },
+        { no:48, base:"사수자리", el:"불", q:4, title:"예언의 별자리 (사수 4구간)", kw:"통합", light:"경험과 직관을 아울러 미래를 내다보는 안목이 있습니다.", shadow:"머릿속 계획은 큰데 실행이 늦어질 수 있습니다.", advice:"거창한 계획보다 오늘 실천할 작은 선행 하나가 운을 바꿉니다." }
+      ];
+
+      const ranges12 = [
+        [1222, 119, 0], [120, 218, 4], [219, 320, 8], [321, 419, 12],
+        [420, 520, 16], [521, 621, 20], [622, 722, 24], [723, 822, 28],
+        [823, 922, 32], [923, 1022, 36], [1023, 1121, 40], [1122, 1221, 44]
+      ];
+
+      function get48(m, d) {
+        const md = m * 100 + d;
+        for (let i = 0; i < ranges12.length; i++) {
+          const s = ranges12[i][0], e = ranges12[i][1], baseIdx = ranges12[i][2];
+          let offset = -1;
+          if (s <= e && md >= s && md <= e) {
+            const d1 = new Date(2024, Math.floor(s/100)-1, s%100);
+            const d2 = new Date(2024, m-1, d);
+            offset = Math.floor((d2 - d1) / 86400000);
+          } else if (s > e && (md >= s || md <= e)) {
+            const d1 = new Date(2023, Math.floor(s/100)-1, s%100);
+            const d2 = new Date(md >= s ? 2023 : 2024, m-1, d);
+            offset = Math.floor((d2 - d1) / 86400000);
+          }
+          if (offset >= 0) {
+            const qIdx = Math.min(3, Math.floor(offset / 7.5));
+            return data48[baseIdx + qIdx];
+          }
+        }
+        return data48[0];
+      }
+
+      // 5. 개인 분석 실행
+      document.getElementById("singleForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("userName").value.trim() || "홍길동";
+        const m = Number(document.getElementById("sMonth").value);
+        const d = Number(document.getElementById("sDay").value);
+        const info = get48(m, d);
+
+        document.getElementById("rBadge").textContent = info.base + " · 제" + info.q + "구간";
+        document.getElementById("rTitle").textContent = info.title;
+        document.getElementById("rSub").textContent = "양력 " + m + "월 " + d + "일 · " + name + "님";
+        document.getElementById("rElement").textContent = info.el;
+        document.getElementById("rNo").textContent = info.no + " / 48";
+        document.getElementById("rKeyword").textContent = info.kw;
+        document.getElementById("rLight").textContent = info.light;
+        document.getElementById("rShadow").textContent = info.shadow;
+        document.getElementById("rAdviceTitle").textContent = "'" + info.kw + "'의 기운을 살리는 개운법";
+        document.getElementById("rAdvice").textContent = info.advice;
+
+        const res = document.getElementById("singleResult");
+        res.classList.remove("hidden");
+        res.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // 6. 궁합 계산 실행
+      function calcCompat(a, b) {
+        const pair = [a.el, b.el].sort().join("-");
+        if (a.el === b.el) {
+          return { score: 88, label: "같은 원소 · 깊은 공감과 동질감", tip: "서로의 생각을 말하지 않아도 잘 통합니다. 다만 단점도 비슷할 수 있으니 함께 마음을 비우고 돌아보는 습관을 들이면 좋습니다." };
+        }
+        if (pair === "바람-불" || pair === "물-흙") {
+          return { score: 92, label: "상생의 조화 · 서로를 키워주는 인연", tip: "한쪽의 기운이 다른 쪽을 자연스럽게 살려주는 귀한 조합입니다. 고마움을 말로 표현하면 인연의 복이 훨씬 커집니다." };
+        }
+        if (pair === "물-바람" || pair === "불-흙") {
+          return { score: 78, label: "보완의 관계 · 다름이 매력인 인연", tip: "서로 보는 시선이 달라 새로운 것을 배우기 좋습니다. 상대를 내 틀에 맞추려 하기보다 다른 리듬을 존중해 보세요." };
+        }
+        return { score: 72, label: "성장의 인연 · 부딪히며 깊어지는 사이", tip: "속도나 방식이 달라 오해가 생길 수 있습니다. 다툼이 생길 때는 승부 대신 '한 발 양보'를 선택하면 큰 덕이 됩니다." };
+      }
+
+      document.getElementById("compatForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const n1 = document.getElementById("cName1").value.trim() || "나";
+        const n2 = document.getElementById("cName2").value.trim() || "상대방";
+        const m1 = Number(document.getElementById("cMonth1").value);
+        const d1 = Number(document.getElementById("cDay1").value);
+        const m2 = Number(document.getElementById("cMonth2").value);
+        const d2 = Number(document.getElementById("cDay2").value);
+
+        const p1 = get48(m1, d1);
+        const p2 = get48(m2, d2);
+        const c = calcCompat(p1, p2);
+
+        document.getElementById("cScore").textContent = c.score + "점";
+        document.getElementById("cSummary").textContent = c.label;
+        document.getElementById("cP1Title").textContent = n1 + " (" + p1.base + " · " + p1.el + ")";
+        document.getElementById("cP1Desc").textContent = p1.title + " — 키워드: " + p1.kw;
+        document.getElementById("cP2Title").textContent = n2 + " (" + p2.base + " · " + p2.el + ")";
+        document.getElementById("cP2Desc").textContent = p2.title + " — 키워드: " + p2.kw;
+        document.getElementById("cAdvice").textContent = c.tip;
+
+        const res = document.getElementById("compatResult");
+        res.classList.remove("hidden");
+        res.scrollIntoView({ behavior: "smooth" });
       });
     });
-
-    // ===== 3. 월/일 드롭다운 연결 =====
-    function initDateSelect(mId, dId, defaultM = 1, defaultD = 1) {
-      const mSel = document.getElementById(mId);
-      const dSel = document.getElementById(dId);
-      for (let m = 1; m <= 12; m++) {
-        mSel.add(new Option(`${m}월`, m));
-      }
-      function update() {
-        const m = Number(mSel.value);
-        const maxD = [0,31,29,31,30,31,30,31,31,30,31,30,31][m];
-        const prev = Number(dSel.value) || defaultD;
-        dSel.innerHTML = "";
-        for (let d = 1; d <= maxD; d++) dSel.add(new Option(`${d}일`, d));
-        dSel.value = Math.min(prev, maxD);
-      }
-      mSel.addEventListener("change", update);
-      mSel.value = defaultM;
-      update();
-    }
-    initDateSelect("sMonth", "sDay", 3, 15);
-    initDateSelect("cMonth1", "cDay1", 3, 15);
-    initDateSelect("cMonth2", "cDay2", 7, 25);
-
-    // ===== 4. 48좌(12궁 × 4구간) 개별 데이터 =====
-    // 추후 문구 수정 시 이 배열의 각 항목만 바꾸시면 됩니다.
-    const data48 = [
-      // 염소자리 (12/22 ~ 1/19)
-      { no:1, base:"염소자리", el:"흙", q:1, title:"예언자의 경계 (염소 1구간)", kw:"비전", light:"사수자리의 넓은 시야와 염소자리의 실행력을 겸비했습니다.", shadow:"이상과 현실 사이에서 조바심이 날 수 있습니다.", advice:"큰 뜻은 품되 발밑의 작은 약속부터 지켜나가세요." },
-      { no:2, base:"염소자리", el:"흙", q:2, title:"지배자의 기둥 (염소 2구간)", kw:"책임", light:"흔들리지 않는 집중력으로 조직과 가족의 중심을 잡습니다.", shadow:"혼자 다 짊어지려다 마음이 지치기 쉽습니다.", advice:"도움을 청하는 것은 약함이 아니라 지혜로운 리더십입니다." },
-      { no:3, base:"염소자리", el:"흙", q:3, title:"결단의 주춧돌 (염소 3구간)", kw:"결단", light:"위기 상황에서 누구보다 침착하게 답을 찾아냅니다.", shadow:"결과를 중시하다 주변의 감정을 놓칠 수 있습니다.", advice:"맞는 말보다 따뜻한 말 한마디가 더 큰 복을 부릅니다." },
-      { no:4, base:"염소자리", el:"흙", q:4, title:"완성의 봉우리 (염소 4구간)", kw:"성취", light:"긴 시간 공들인 일을 반드시 결실로 맺는 끈기가 있습니다.", shadow:"완벽하지 않으면 스스로를 몰아붙이는 경향이 있습니다.", advice:"잠시 멈춰 이미 이룬 것들에 감사하는 시간을 가져보세요." },
-      // 물병자리 (1/20 ~ 2/18)
-      { no:5, base:"물병자리", el:"바람", q:1, title:"신비의 문턱 (물병 1구간)", kw:"독창", light:"고정관념을 깨고 남들이 못 보는 해법을 떠올립니다.", shadow:"현실과 동떨어진 고집으로 오해를 살 수 있습니다.", advice:"아이디어를 쉬운 언어로 나누면 지지자가 늘어납니다." },
-      { no:6, base:"물병자리", el:"바람", q:2, title:"천재의 별빛 (물병 2구간)", kw:"혁신", light:"지적 호기심이 깊고 미래의 흐름을 빠르게 읽습니다.", shadow:"감정적 교류보다 논리를 앞세워 차갑게 보일 수 있습니다.", advice:"생각을 나누기 전에 상대의 마음부터 공감해 보세요." },
-      { no:7, base:"물병자리", el:"바람", q:3, title:"청춘의 바람 (물병 3구간)", kw:"자유", light:"틀에 갇히지 않은 열린 태도로 사람들과 잘 어울립니다.", shadow:"책임감이 무거워지면 슬며시 거리를 두고 싶어집니다.", advice:"자유는 도망이 아니라 스스로 선택한 약속을 지킬 때 빛납니다." },
-      { no:8, base:"물병자리", el:"바람", q:4, title:"수용의 물결 (물병 4구간)", kw:"포용", light:"다양한 사람과 생각을 편견 없이 받아들이는 그릇이 큽니다.", shadow:"남을 이해하느라 정작 내 기준이 흐려질 수 있습니다.", advice:"내가 지킬 최소한의 원칙을 조용히 세워두세요." },
-      // 물고기자리 (2/19 ~ 3/20)
-      { no:9, base:"물고기자리", el:"물", q:1, title:"감성의 안개 (물고기 1구간)", kw:"직관", light:"말하지 않아도 분위기를 읽고 위로하는 능력이 뛰어납니다.", shadow:"주변의 부정적인 감정에 쉽게 휩쓸릴 수 있습니다.", advice:"내 마음과 남의 마음 사이에 건강한 경계를 그어보세요." },
-      { no:10, base:"물고기자리", el:"물", q:2, title:"영혼의 등불 (물고기 2구간)", kw:"치유", light:"상처받은 이들에게 자연스러운 평안함을 건넵니다.", shadow:"현실의 갈등을 피하고 혼자만의 세계로 숨기 쉽습니다.", advice:"피하고 싶은 일일수록 작게 쪼개어 마주하면 풀립니다." },
-      { no:11, base:"물고기자리", el:"물", q:3, title:"단독자의 바다 (물고기 3구간)", kw:"몰입", light:"한 가지 가치나 예술·공부에 깊이 빠져드는 힘이 있습니다.", shadow:"마음
+  </script>
+</body>
+</html>
