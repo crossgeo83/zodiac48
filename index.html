@@ -120,7 +120,6 @@
     }
     .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
-    /* API 설정 패널 */
     .api-panel {
       background: var(--surface);
       border: 1.5px solid var(--accent);
@@ -129,9 +128,10 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
-    .api-row { display: flex; gap: 8px; margin-top: 8px; }
-    .api-row input {
+    .api-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .api-row input, .api-row select {
       flex: 1;
+      min-width: 180px;
       background: var(--surface-sub);
       color: var(--text);
       border: 1px solid var(--border);
@@ -144,7 +144,7 @@
       color: var(--accent-text);
       border: none;
       border-radius: 10px;
-      padding: 0 14px;
+      padding: 10px 14px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
@@ -250,6 +250,22 @@
     }
 
     .hidden { display: none; }
+
+    /* SVG 360도 별자리 휠 */
+    .wheel-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 14px;
+    }
+    .wheel-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.18));
+    }
+
     .hero-wrap {
       display: flex;
       align-items: center;
@@ -257,9 +273,9 @@
       margin-bottom: 16px;
     }
     .zodiac-emblem {
-      width: 86px;
-      height: 86px;
-      min-width: 86px;
+      width: 82px;
+      height: 82px;
+      min-width: 82px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
@@ -275,8 +291,8 @@
       font-variant-emoji: text;
       line-height: 1;
     }
-    .zodiac-emblem .symbol { font-size: 2.5rem; font-weight: 400; }
-    .zodiac-emblem .el-tag { font-size: 0.7rem; font-weight: 800; margin-top: 3px; }
+    .zodiac-emblem .symbol { font-size: 2.4rem; font-weight: 400; }
+    .zodiac-emblem .el-tag { font-size: 0.68rem; font-weight: 800; margin-top: 3px; }
 
     .hero-info { flex: 1; }
     .hero-badge {
@@ -290,7 +306,7 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
-    .hero-main { font-size: 1.4rem; font-weight: 800; line-height: 1.25; }
+    .hero-main { font-size: 1.38rem; font-weight: 800; line-height: 1.25; }
     .hero-sub { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
 
     .el-fire  { --el-color: var(--el-fire);  --el-bg: var(--el-fire-bg);  --el-card: var(--el-fire-card);  --el-border: var(--el-fire-border); }
@@ -381,8 +397,6 @@
       .form-grid, .split-grid { grid-template-columns: 1fr; }
       .compat-pair { grid-template-columns: 1fr; }
       .compat-vs { text-align: center; }
-      .api-row { flex-direction: column; }
-      .btn-sm { padding: 10px; }
     }
   </style>
 </head>
@@ -391,7 +405,7 @@
     <header>
       <div class="brand">
         <h1>48별자리 (48좌)</h1>
-        <span>12궁 문자 기호와 4원소 컬러로 읽는 정밀 성향·궁합·개운</span>
+        <span>360° 황도 휠과 4원소 컬러로 읽는 정밀 성향·궁합·개운</span>
       </div>
       <div class="header-actions">
         <button class="pill-btn" id="apiToggleBtn" type="button">API 설정</button>
@@ -403,11 +417,15 @@
       </div>
     </header>
 
-    <!-- Gemini API 키 입력 패널 -->
     <section class="api-panel hidden" id="apiPanel">
       <div class="card-title" style="margin-bottom:4px;">Gemini API 연동 설정 (브라우저 로컬 저장)</div>
       <div class="api-row">
         <input type="password" id="apiKeyInput" placeholder="AIza... 로 시작하는 Gemini API 키를 입력하세요" />
+        <select id="apiModelSelect" style="max-width: 210px;">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        </select>
         <button class="btn-sm" id="saveApiBtn" type="button">저장</button>
         <button class="btn-sm sub" id="clearApiBtn" type="button">삭제</button>
       </div>
@@ -443,9 +461,10 @@
       </section>
 
       <div id="singleResult" class="hidden">
-        <!-- 1. 비주얼 히어로 & 원소 속성 -->
         <section class="card el-panel" id="heroCard">
-          <div class="card-title">1단계 · 12궁 상징 → 2단계 · 48좌 정밀 매핑</div>
+          <div class="card-title">1단계 · 360° 황도 12궁 · 48좌 차트</div>
+          <div class="wheel-wrap" id="singleWheelWrap"></div>
+
           <div class="hero-wrap">
             <div class="zodiac-emblem">
               <span class="symbol symbol-text" id="rSymbol">♓&#xFE0E;</span>
@@ -471,9 +490,8 @@
           </div>
         </section>
 
-        <!-- 2. 기질, 빛과 그림자, 일·적성 -->
         <section class="card el-panel" id="detailCard">
-          <div class="card-title">3단계 · 핵심 기질과 빛 · 그림자 · 일과 적성</div>
+          <div class="card-title">2단계 · 핵심 기질과 빛 · 그림자 · 일과 적성</div>
           <p class="summary-desc" id="rDesc"></p>
           <div class="split-grid">
             <div class="mini-box">
@@ -495,14 +513,12 @@
           </div>
         </section>
 
-        <!-- 3. 개운법 & AI 심층 질문 -->
         <section class="card el-panel" id="adviceCard">
-          <div class="card-title">4단계 · 개운 · 마음공부 & AI 심층 풀이</div>
+          <div class="card-title">3단계 · 개운 · 마음공부 & AI 심층 풀이</div>
           <div class="advice-box" style="margin-bottom:14px;">
             <strong id="rAdviceTitle">마음 다스리는 법</strong>
             <span id="rAdvice"></span>
           </div>
-
           <div class="field">
             <label for="aiQuestion">AI에게 더 물어보기 (고민, 인간관계, 진로, 개운법 등)</label>
             <textarea id="aiQuestion" placeholder="예: 요즘 대인관계에서 자꾸 지치는데 제 48좌 기준으로 어떻게 마음을 다스리면 좋을까요?"></textarea>
@@ -540,7 +556,9 @@
 
       <div id="compatResult" class="hidden">
         <section class="card">
-          <div class="card-title">두 사람의 별자리 문자 기호 · 원소 조화</div>
+          <div class="card-title">두 사람의 360° 각도(인연선) & 원소 조화</div>
+          <div class="wheel-wrap" id="compatWheelWrap"></div>
+
           <div class="compat-pair">
             <div class="compat-card" id="cCard1">
               <div class="sym symbol-text" id="cSym1">♓&#xFE0E;</div>
@@ -571,7 +589,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. 라이트/다크 버튼 & 7색 테마(1번 스타일: 순우리말형) 버튼 분리
       let isDark = true;
       const accents = [
         { id: "blue",     name: "푸른 바다색" },
@@ -597,19 +614,22 @@
       accentBtn.addEventListener("click", function () { accentIdx = (accentIdx + 1) % accents.length; applyTheme(); });
       applyTheme();
 
-      // 2. Gemini API 키 관리
       const API_STORAGE_KEY = "zodiac48_gemini_api_key";
+      const MODEL_STORAGE_KEY = "zodiac48_gemini_model";
       const apiToggleBtn = document.getElementById("apiToggleBtn");
       const apiPanel = document.getElementById("apiPanel");
       const apiKeyInput = document.getElementById("apiKeyInput");
+      const apiModelSelect = document.getElementById("apiModelSelect");
       const apiStatus = document.getElementById("apiStatus");
 
       function updateApiStatus() {
         const key = localStorage.getItem(API_STORAGE_KEY) || "";
+        const model = localStorage.getItem(MODEL_STORAGE_KEY) || "gemini-3.5-flash-lite";
+        apiModelSelect.value = model;
         if (key) {
           apiToggleBtn.classList.add("api-on");
           apiToggleBtn.textContent = "API 연결됨";
-          apiStatus.textContent = "현재 상태: API 키 저장됨 (심층 풀이 사용 가능)";
+          apiStatus.textContent = "현재 상태: API 키 저장됨 (모델: " + model + ")";
           apiKeyInput.value = key;
         } else {
           apiToggleBtn.classList.remove("api-on");
@@ -623,6 +643,7 @@
         const val = apiKeyInput.value.trim();
         if (!val) return alert("Gemini API 키를 입력해 주세요.");
         localStorage.setItem(API_STORAGE_KEY, val);
+        localStorage.setItem(MODEL_STORAGE_KEY, apiModelSelect.value);
         updateApiStatus();
         apiPanel.classList.add("hidden");
       });
@@ -634,6 +655,7 @@
 
       async function callGemini(promptText, outEl, btnEl, defaultLabel) {
         const key = localStorage.getItem(API_STORAGE_KEY) || "";
+        const model = localStorage.getItem(MODEL_STORAGE_KEY) || "gemini-3.5-flash-lite";
         if (!key) {
           apiPanel.classList.remove("hidden");
           apiKeyInput.focus();
@@ -645,29 +667,23 @@
         outEl.textContent = "잠시만 기다려 주세요...";
 
         try {
-          const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+          const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
           const res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }]
-            })
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
           });
           const data = await res.json();
-          if (!res.ok) {
-            throw new Error((data.error && data.error.message) || "API 호출 오류가 발생했습니다.");
-          }
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "응답을 받지 못했습니다.";
-          outEl.textContent = reply.trim();
+          if (!res.ok) throw new Error((data.error && data.error.message) || "API 호출 오류가 발생했습니다.");
+          outEl.textContent = (data.candidates?.[0]?.content?.parts?.[0]?.text || "응답을 받지 못했습니다.").trim();
         } catch (err) {
-          outEl.textContent = "오류: " + err.message + "\n(API 키가 올바른지 또는 사용량 한도를 확인해 주세요.)";
+          outEl.textContent = "오류: " + err.message + "\n(API 키와 모델 설정, 사용량 한도를 확인해 주세요.)";
         } finally {
           btnEl.disabled = false;
           btnEl.textContent = defaultLabel;
         }
       }
 
-      // 3. 탭 전환
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
@@ -678,7 +694,6 @@
         });
       });
 
-      // 4. 날짜 드롭다운
       function initDateSelect(mId, dId, defaultM, defaultD) {
         const mSel = document.getElementById(mId);
         const dSel = document.getElementById(dId);
@@ -700,13 +715,100 @@
       initDateSelect("cMonth1", "cDay1", 3, 15);
       initDateSelect("cMonth2", "cDay2", 7, 25);
 
-      // 5. 원소·12궁 메타데이터
       const elMeta = {
-        "불":   { season: "여름·시작", dir: "남쪽", match: "바람", color: "붉은색·주황" },
-        "물":   { season: "겨울·감성", dir: "북쪽", match: "흙",   color: "푸른색·남색" },
-        "바람": { season: "가을·소통", dir: "동쪽", match: "불",   color: "민트·하늘색" },
-        "흙":   { season: "환절기·안정", dir: "중앙·서쪽", match: "물", color: "황토·베이지" }
+        "불":   { season: "여름·시작", dir: "남쪽", match: "바람", color: "붉은색·주황", varColor: "var(--el-fire)" },
+        "물":   { season: "겨울·감성", dir: "북쪽", match: "흙",   color: "푸른색·남색", varColor: "var(--el-water)" },
+        "바람": { season: "가을·소통", dir: "동쪽", match: "불",   color: "민트·하늘색", varColor: "var(--el-air)" },
+        "흙":   { season: "환절기·안정", dir: "중앙·서쪽", match: "물", color: "황토·베이지", varColor: "var(--el-earth)" }
       };
+
+      const wheelSigns12 = [
+        { name:"염소자리", el:"흙", sym:"\u2651\uFE0E" },
+        { name:"물병자리", el:"바람", sym:"\u2652\uFE0E" },
+        { name:"물고기자리", el:"물", sym:"\u2653\uFE0E" },
+        { name:"양자리", el:"불", sym:"\u2648\uFE0E" },
+        { name:"황소자리", el:"흙", sym:"\u2649\uFE0E" },
+        { name:"쌍둥이자리", el:"바람", sym:"\u264A\uFE0E" },
+        { name:"게자리", el:"물", sym:"\u264B\uFE0E" },
+        { name:"사자자리", el:"불", sym:"\u264C\uFE0E" },
+        { name:"처녀자리", el:"흙", sym:"\u264D\uFE0E" },
+        { name:"천칭자리", el:"바람", sym:"\u264E\uFE0E" },
+        { name:"전갈자리", el:"물", sym:"\u264F\uFE0E" },
+        { name:"사수자리", el:"불", sym:"\u2650\uFE0E" }
+      ];
+
+      function polar(cx, cy, r, deg) {
+        const rad = (deg - 90) * Math.PI / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      // 360도 12궁·48좌 SVG 원형 휠 생성기
+      function renderWheel(containerId, activeNo1, activeNo2) {
+        const wrap = document.getElementById(containerId);
+        const cx = 160, cy = 160;
+        const rOuter = 148, rMid = 114, rInner = 92, rDot = 76;
+        let svg = `<svg viewBox="0 0 320 320" class="wheel-svg" xmlns="http://www.w3.org/2000/svg">`;
+
+        // 외곽 배경 원
+        svg += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${rMid}" fill="var(--surface-sub)" stroke="var(--border)" stroke-width="1.2"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>`;
+
+        // 12궁 섹터 분할선 + 단색 문자 기호
+        for (let i = 0; i < 12; i++) {
+          const degStart = i * 30;
+          const degMid = degStart + 15;
+          const pOut = polar(cx, cy, rOuter, degStart);
+          const pIn = polar(cx, cy, rInner, degStart);
+          svg += `<line x1="${pOut.x}" y1="${pOut.y}" x2="${pIn.x}" y2="${pIn.y}" stroke="var(--border)" stroke-width="1.1"/>`;
+
+          const s = wheelSigns12[i];
+          const pSym = polar(cx, cy, (rOuter + rMid) / 2, degMid);
+          const col = elMeta[s.el].varColor;
+          svg += `<text x="${pSym.x}" y="${pSym.y + 5}" text-anchor="middle" font-size="16" fill="${col}" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',serif">${s.sym}</text>`;
+        }
+
+        // 48좌 세부 눈금 & 활성 칸 하이라이트
+        for (let k = 0; k < 48; k++) {
+          const deg = k * 7.5;
+          const p1 = polar(cx, cy, rMid, deg);
+          const p2 = polar(cx, cy, rInner, deg);
+          svg += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--border)" stroke-width="0.7" opacity="0.65"/>`;
+
+          const no = k + 1;
+          if (no === activeNo1 || no === activeNo2) {
+            const d1 = (k * 7.5), d2 = (k + 1) * 7.5;
+            const a1 = polar(cx, cy, rMid, d1), a2 = polar(cx, cy, rMid, d2);
+            const b2 = polar(cx, cy, rInner, d2), b1 = polar(cx, cy, rInner, d1);
+            const signEl = wheelSigns12[Math.floor(k / 4)].el;
+            const fillCol = elMeta[signEl].varColor;
+            svg += `<path d="M ${a1.x} ${a1.y} A ${rMid} ${rMid} 0 0 1 ${a2.x} ${a2.y} L ${b2.x} ${b2.y} A ${rInner} ${rInner} 0 0 0 ${b1.x} ${b1.y} Z" fill="${fillCol}" opacity="0.88"/>`;
+          }
+        }
+
+        // 마커 및 궁합 연결선
+        const dA = (activeNo1 - 0.5) * 7.5;
+        const pA = polar(cx, cy, rDot, dA);
+        const colA = elMeta[data48[activeNo1 - 1].el].varColor;
+
+        if (activeNo2) {
+          const dB = (activeNo2 - 0.5) * 7.5;
+          const pB = polar(cx, cy, rDot, dB);
+          const colB = elMeta[data48[activeNo2 - 1].el].varColor;
+          svg += `<line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>`;
+          svg += `<circle cx="${pB.x}" cy="${pB.y}" r="6" fill="${colB}" stroke="var(--surface)" stroke-width="2"/>`;
+        } else {
+          svg += `<line x1="${cx}" y1="${cy}" x2="${pA.x}" y2="${pA.y}" stroke="${colA}" stroke-width="2"/>`;
+        }
+        svg += `<circle cx="${pA.x}" cy="${pA.y}" r="6.5" fill="${colA}" stroke="var(--surface)" stroke-width="2"/>`;
+
+        // 중앙 코어 텍스트
+        const centerLabel = activeNo2 ? `${activeNo1}×${activeNo2}` : `#${activeNo1}`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="30" fill="var(--surface-sub)" stroke="var(--border)" stroke-width="1"/>`;
+        svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">${centerLabel}</text>`;
+        svg += `</svg>`;
+        wrap.innerHTML = svg;
+      }
 
       const signMeta = {
         "염소자리":   { sym: "\u2651\uFE0E", elClass: "el-earth", ruler: "토성",   career: "체계를 세우고 장기 목표를 완수하는 기획, 관리, 건축, 재무, 전문 연구 분야에서 두각을 나타냅니다.", rel: "말보다 행동으로 신뢰를 쌓는 편입니다. 마음을 열기까지 시간이 걸리지만 한 번 인연을 맺으면 끝까지 책임집니다." },
@@ -723,7 +825,6 @@
         "사수자리":   { sym: "\u2650\uFE0E", elClass: "el-fire",  ruler: "목성",   career: "넓은 시야로 길을 넓히는 철학, 출판, 해외 무역, 강의, 여행, 자유로운 연구 분야에서 기운이 살아납니다.", rel: "함께 성장하고 넓은 세상을 바라보는 동반자형 관계를 선호합니다. 밝고 솔직한 에너지로 상대에게 자유를 선물합니다." }
       };
 
-      // 6. 48좌 개별 데이터
       const data48 = [
         { no:1, base:"염소자리", el:"흙", q:1, title:"예언자의 경계 (염소 1구간)", kw:"비전", light:"사수자리의 넓은 시야와 염소자리의 실행력을 겸비해, 막연한 구상을 현실의 계획표로 바꾸는 재능이 뛰어납니다.", shadow:"이상과 현실의 간극이 보일 때 스스로를 과하게 다그치거나 조바심에 결정을 서두를 수 있습니다.", advice:"큰 뜻은 품되 발밑의 작은 약속 하나부터 꾸준히 지켜나가면 자연스럽게 귀인과 기회가 따릅니다." },
         { no:2, base:"염소자리", el:"흙", q:2, title:"지배자의 기둥 (염소 2구간)", kw:"책임", light:"흔들리지 않는 집중력과 성실함으로 조직과 가족의 든든한 버팀목 역할을 해냅니다.", shadow:"모든 짐을 혼자 짊어지려다 마음이 메마르고 주변에도 같은 기준을 요구하기 쉽습니다.", advice:"도움을 청하고 역할을 나누는 것은 약함이 아니라 더 큰 덕을 쌓는 지혜로운 리더십입니다." },
@@ -806,7 +907,6 @@
       let currentSingle = null;
       let currentCompat = null;
 
-      // 7. 개인 분석 실행
       document.getElementById("singleForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const name = document.getElementById("userName").value.trim() || "홍길동";
@@ -822,6 +922,8 @@
           el.classList.remove("el-fire", "el-water", "el-air", "el-earth");
           el.classList.add(meta.elClass);
         });
+
+        renderWheel("singleWheelWrap", info.no, null);
 
         document.getElementById("rSymbol").textContent = meta.sym;
         document.getElementById("rElTag").textContent = info.el;
@@ -853,7 +955,6 @@
         res.scrollIntoView({ behavior: "smooth" });
       });
 
-      // 개인 AI 심층 풀이
       document.getElementById("askAiBtn").addEventListener("click", function () {
         if (!currentSingle) return;
         const q = document.getElementById("aiQuestion").value.trim() || "성향 요약과 인간관계, 올해의 개운·마음공부 실천법을 자세히 알려주세요.";
@@ -873,7 +974,6 @@
         callGemini(prompt, document.getElementById("aiOutput"), this, "Gemini AI 심층 풀이 받기");
       });
 
-      // 8. 궁합 계산 실행
       function calcCompat(a, b) {
         const pair = [a.el, b.el].sort().join("-");
         if (a.el === b.el) {
@@ -899,6 +999,8 @@
         const c = calcCompat(p1, p2);
         currentCompat = { n1, n2, p1, p2, c };
 
+        renderWheel("compatWheelWrap", p1.no, p2.no);
+
         document.getElementById("cCard1").className = "compat-card " + m1.elClass;
         document.getElementById("cCard2").className = "compat-card " + m2.elClass;
         document.getElementById("cSym1").textContent = m1.sym;
@@ -917,7 +1019,6 @@
         res.scrollIntoView({ behavior: "smooth" });
       });
 
-      // 궁합 AI 심층 풀이
       document.getElementById("askCompatAiBtn").addEventListener("click", function () {
         if (!currentCompat) return;
         const cc = currentCompat;
